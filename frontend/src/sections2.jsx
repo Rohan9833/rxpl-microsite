@@ -433,10 +433,10 @@ export function AppShowcase() {
             </>
           }
         >
-          <p className="max-w-[46ch] text-[0.7rem] leading-relaxed text-white/70">
+          {/* <p className="max-w-[46ch] text-[0.7rem] leading-relaxed text-white/70">
             Every MR gets a profile, a scorecard and a seat in the Match Centre
             on iOS and Android.
-          </p>
+          </p> */}
           <div className="mt-4 flex flex-wrap gap-2">
             <Tag>
               <Icon name="apple" className="h-3.5 w-3.5" />

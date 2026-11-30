@@ -281,8 +281,8 @@ export function Hero() {
           </Btn>
         </div>
         <p className="mt-2 max-w-[44ch] text-[0.8rem] leading-relaxed text-white/75 @tab:text-[1.2rem] @desk:col-span-6 @desk:row-start-2 @desk:hidden">
-          Turn brand activities into cricket runs, regional
-          competition, and measurable field-force engagement.
+          Turn brand activities into cricket runs, regional competition, and
+          measurable field-force engagement.
         </p>
         <div className="mt-2 flex flex-wrap gap-x-6 gap-y-2 text-[13px] font-semibold text-white/55 @desk:hidden">
           <span className="flex items-center gap-2">
@@ -320,7 +320,13 @@ const HERO_NOTIFICATION_TEXT = [
 function HeroNotification() {
   const makeItem = (index) => {
     const [headline, team, score] = HERO_NOTIFICATION_TEXT[index];
-    return { key: `${index}-${Math.random().toString(36).slice(2, 8)}`, index, headline, team, score };
+    return {
+      key: `${index}-${Math.random().toString(36).slice(2, 8)}`,
+      index,
+      headline,
+      team,
+      score,
+    };
   };
 
   const [queue, setQueue] = useState(() => [
@@ -349,7 +355,9 @@ function HeroNotification() {
           // item is styled at the center with transitions disabled, so it
           // cannot snap offscreen and back during the queue swap.
           setQueue(([current, next]) => {
-            const newIncoming = makeItem((next.index + 1) % HERO_NOTIFICATION_TEXT.length);
+            const newIncoming = makeItem(
+              (next.index + 1) % HERO_NOTIFICATION_TEXT.length,
+            );
             return [next, newIncoming];
           });
           setPhase("settling");
@@ -388,7 +396,8 @@ function HeroNotification() {
         boxSizing: "border-box",
         padding: "5px 12px",
         borderRadius: "18px",
-        background: "linear-gradient(105deg, #281d49 0%, #57346b 55%, #793c68 100%)",
+        background:
+          "linear-gradient(105deg, #281d49 0%, #57346b 55%, #793c68 100%)",
         border: "1px solid rgba(255,255,255,.16)",
         boxShadow: "0 14px 28px -12px rgba(0,0,0,.75)",
         color: "#fff",
@@ -396,17 +405,73 @@ function HeroNotification() {
         ...style,
       }}
     >
-      <img src="/assets/favicon.png" alt="" style={{ width: "42px", height: "42px", flexShrink: 0, objectFit: "contain", borderRadius: "6px", background: "#fff", padding: "1px", boxSizing: "border-box" }} />
-      <div style={{ minWidth: 0, flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", gap: "2px" }}>
-        <div style={{ fontSize: "clamp(9px, 2.4vw, 13px)", lineHeight: "14px", fontWeight: 750, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{item.headline}</div>
-        <div style={{ fontSize: "clamp(8px, 2.2vw, 12px)", lineHeight: "13px", fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{item.team} · {item.score}</div>
+      <img
+        src="/assets/favicon.png"
+        alt=""
+        style={{
+          width: "42px",
+          height: "42px",
+          flexShrink: 0,
+          objectFit: "contain",
+          borderRadius: "6px",
+          background: "#fff",
+          padding: "1px",
+          boxSizing: "border-box",
+        }}
+      />
+      <div
+        style={{
+          minWidth: 0,
+          flex: 1,
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+          gap: "2px",
+        }}
+      >
+        <div
+          style={{
+            fontSize: "clamp(9px, 2.4vw, 13px)",
+            lineHeight: "14px",
+            fontWeight: 750,
+            whiteSpace: "nowrap",
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+          }}
+        >
+          {item.headline}
+        </div>
+        <div
+          style={{
+            fontSize: "clamp(8px, 2.2vw, 12px)",
+            lineHeight: "13px",
+            fontWeight: 600,
+            whiteSpace: "nowrap",
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+          }}
+        >
+          {item.team} · {item.score}
+        </div>
       </div>
-      <span style={{ alignSelf: "flex-start", marginTop: "5px", flexShrink: 0, fontSize: "clamp(8px, 1.8vw, 10px)", lineHeight: "12px", color: "rgba(255,255,255,.7)" }}>now</span>
+      <span
+        style={{
+          alignSelf: "flex-start",
+          marginTop: "5px",
+          flexShrink: 0,
+          fontSize: "clamp(8px, 1.8vw, 10px)",
+          lineHeight: "12px",
+          color: "rgba(255,255,255,.7)",
+        }}
+      >
+        now
+      </span>
     </div>
   );
 
   const [outgoing, incoming] = queue;
-  const transition = "transform 700ms cubic-bezier(.22,.68,.2,1), opacity 700ms ease";
+  const transition =
+    "transform 700ms cubic-bezier(.22,.68,.2,1), opacity 700ms ease";
   const isAnimating = phase === "animating";
   const isIdle = phase === "idle" || phase === "settling";
 
@@ -547,12 +612,12 @@ const STEPS = [
   {
     icon: "clipboard",
     title: "Pharma Activities",
-    text: "MRs log the priority work you choose: prescriptions, POB, camps and doctor conversions.",
+    text: "MRs log the activity you choose: prescriptions, POB, camps and doctor conversions.",
   },
   {
     icon: "sliders",
     title: "Scoring Rules",
-    text: "Your company decides what each activity and/or Brand worth on the scoreboard.",
+    text: "Brand Manager decides what each activity and/or Brand is worth on the scoreboard.",
   },
   {
     icon: "bat",
@@ -565,6 +630,72 @@ const STEPS = [
     text: "Runs roll up to regional and zonal teams competing in a league or knockout.",
   },
 ];
+
+// function StepVisual({ i }) {
+//   if (i === 0)
+//     return (
+//       <div className="flex flex-wrap gap-1.5">
+//         {["Rx", "POB", "Camps", "Conversions"].map((c) => (
+//           <span
+//             key={c}
+//             className="rounded-md bg-lavender px-2 py-1 text-[11px] font-bold text-royal"
+//           >
+//             {c}
+//           </span>
+//         ))}
+//       </div>
+//     );
+//   if (i === 1)
+//     return (
+//       <div className="flex items-center justify-between rounded-lg bg-lavender px-3 py-2 text-[12px] font-semibold text-ink">
+//         <span>Brand B Rx</span>
+//         <span className="font-score text-base font-bold text-magenta">= 6</span>
+//       </div>
+//     );
+//   if (i === 2)
+//     return (
+//       <div className="flex items-center gap-2 rounded-lg bg-night px-3 py-2">
+//         <span className="led text-2xl leading-none">4</span>
+//         <span
+//           className="led text-2xl leading-none text-pink"
+//           style={{
+//             color: "#FF4DA8",
+//             textShadow: "0 0 14px rgba(255,77,168,.5)",
+//           }}
+//         >
+//           6
+//         </span>
+//         <span className="ml-auto text-[11px] font-bold uppercase tracking-wider text-white/60">
+//           runs
+//         </span>
+//       </div>
+//     );
+//   return (
+//     <div className="space-y-1">
+//       {[92, 74, 58].map((w, k) => (
+//         <div key={k} className="flex items-center gap-2">
+//           <span className="w-3 font-score text-[12px] font-bold text-muted @desk:hidden">
+//             {k + 1}
+//           </span>
+//           <span className="hidden min-w-[82px] rounded-md bg-lavender px-1.5 py-1 text-center text-[9px] font-bold leading-none text-royal @desk:hidden">
+//             {["Quarterfinals", "Semifinals", "Finals"][k]}
+//           </span>
+//           <span
+//             className="h-2 rounded-full bg-gradient-to-r from-royal to-magenta @desk:hidden"
+//             style={{ width: `${w}%` }}
+//           />
+//         </div>
+//       ))}
+//       <div className="hidden grid-cols-3 gap-1.5 @desk:grid">
+//         {["Quarterfinals", "Semifinals", "Finals"].map((stage) => (
+//           <span key={stage} className="rounded-md bg-lavender px-1.5 py-1.5 text-center text-[9px] font-bold leading-none text-royal">
+//             {stage}
+//           </span>
+//         ))}
+//       </div>
+//     </div>
+//   );
+// }
 
 function StepVisual({ i }) {
   if (i === 0)
@@ -605,29 +736,18 @@ function StepVisual({ i }) {
         </span>
       </div>
     );
+
+  // Step 4 — Team Competition: same 3‑column grid on all screens
   return (
-    <div className="space-y-1">
-      {[92, 74, 58].map((w, k) => (
-        <div key={k} className="flex items-center gap-2">
-          <span className="w-3 font-score text-[12px] font-bold text-muted @desk:hidden">
-            {k + 1}
-          </span>
-          <span className="hidden min-w-[82px] rounded-md bg-lavender px-1.5 py-1 text-center text-[9px] font-bold leading-none text-royal @desk:hidden">
-            {["Quarterfinals", "Semifinals", "Finals"][k]}
-          </span>
-          <span
-            className="h-2 rounded-full bg-gradient-to-r from-royal to-magenta @desk:hidden"
-            style={{ width: `${w}%` }}
-          />
-        </div>
+    <div className="grid grid-cols-3 gap-1.5">
+      {["Quarterfinals", "Semifinals", "Finals"].map((stage) => (
+        <span
+          key={stage}
+          className="rounded-md bg-lavender px-1.5 py-1.5 text-center text-[9px] font-bold leading-none text-royal"
+        >
+          {stage}
+        </span>
       ))}
-      <div className="hidden grid-cols-3 gap-1.5 @desk:grid">
-        {["Quarterfinals", "Semifinals", "Finals"].map((stage) => (
-          <span key={stage} className="rounded-md bg-lavender px-1.5 py-1.5 text-center text-[9px] font-bold leading-none text-royal">
-            {stage}
-          </span>
-        ))}
-      </div>
     </div>
   );
 }
