@@ -136,9 +136,9 @@ export function Benefits() {
             <p className="mt-5 max-w-[42ch] text-[15.5px] leading-relaxed text-muted">For Brand Managers, Marketing, Sales and BU Heads who want the field to put energy behind the right activities, and want to see it happen.</p>
           </div>
         </div>
-        <ol className="@desk:col-span-7">
+        <ol className="@desk:col-span-7 @desk:pl-8">
           {BENEFITS.map(([t, d, link, id], i) => (
-            <li key={t} className="group grid grid-cols-[auto_1fr] gap-x-6 border-t border-ink/15 py-8 first:border-t-0 first:pt-0 @tab:gap-x-10">
+            <li key={t} className="group grid grid-cols-[auto_1fr] gap-x-6 border-t border-ink/15 py-8 first:border-t-0 first:pt-0 @tab:gap-x-10 @desk:gap-x-12">
               <span className="font-score text-[64px] font-bold leading-[.8] text-transparent tnum @tab:text-[88px]" style={{ WebkitTextStroke: '1.5px #7A35BE' }}>0{i + 1}</span>
               <div>
                 <h3 className="text-2xl font-extrabold tracking-tight @tab:text-[1.75rem]">{t}</h3>
