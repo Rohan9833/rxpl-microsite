@@ -148,11 +148,194 @@ function PortalView({ v }) {
   return null;
 }
 
+// export function Dashboard() {
+//   const [portalSlide, setPortalSlide] = useState(1);
+//   const [portalTransition, setPortalTransition] = useState(true);
+//   const touchStartX = useRef(0);
+//   const touchStartY = useRef(0);
+//   return (
+//     <section
+//       id="dashboard"
+//       className="section relative overflow-hidden bg-night py-20 text-white @tab:py-28"
+//     >
+//       <div
+//         className="pointer-events-none absolute inset-0"
+//         style={{
+//           background:
+//             "radial-gradient(60% 40% at 50% 100%, rgba(122,53,190,.45), transparent 70%)",
+//         }}
+//       />
+//       <div className="relative mx-auto max-w-[1240px] px-5 @tab:px-10">
+//         <SectionHead
+//           dark
+//           eyebrow="Head Office portal"
+//           title={
+//             <>
+//               From the Field to Head Office.
+//               <br />
+//               Complete Visibility.
+//             </>
+//           }
+//         />
+
+//         <div className="mt-8 @desk:mt-10 @desk:flex @desk:items-start @desk:gap-10">
+//           <p className="max-w-[46ch] text-[1.05rem] leading-relaxed text-white/70 @desk:w-[35%] @desk:shrink-0">
+//             Head Office sees every run as it happens: team standings, top performers and reports, without chasing spreadsheets.
+//           </p>
+//           <div className="mx-auto mt-8 min-w-0 max-w-[1080px] @desk:mt-0 @desk:flex-1 @desk:max-w-none @desk:w-[110%] @desk:translate-x-[-4%] @desk:pb-8">
+//           {/* <div className="mb-4 flex justify-center">
+//             <IllustrativeBadge>
+//               Illustrative visualization with sample data, not a screenshot of
+//               the existing portal
+//             </IllustrativeBadge>
+//           </div> */}
+//           <div className="relative">
+//             <div
+//               className="relative overflow-hidden"
+//               style={{ touchAction: "pan-y" }}
+//               onPointerDown={(e) => {
+//                 touchStartX.current = e.clientX;
+//                 touchStartY.current = e.clientY;
+//               }}
+//               onPointerUp={(e) => {
+//                 const dx = e.clientX - touchStartX.current;
+//                 const dy = e.clientY - touchStartY.current;
+//                 if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+//                   setPortalSlide((current) => current + (dx < 0 ? 1 : -1));
+//                 }
+//               }}
+//               onPointerCancel={() => {
+//                 touchStartX.current = 0;
+//                 touchStartY.current = 0;
+//               }}
+//             >
+//               {/* Invisible sizing image keeps the carousel height stable. */}
+//               <img
+//                 src={PORTAL_IMAGES[0]}
+//                 alt=""
+//                 aria-hidden="true"
+//                 className="block h-auto w-full opacity-0"
+//               />
+
+//               {LOOP_IMAGES.map((src, index) => (
+//                 <img
+//                   key={`${src}-${index}`}
+//                   src={src}
+//                   alt={index === 0 || index === LOOP_IMAGES.length - 1 ? "" : `RxPL Head Office portal screen ${index}`}
+//                   aria-hidden={index === 0 || index === LOOP_IMAGES.length - 1 ? "true" : undefined}
+//                   className={`absolute inset-0 h-full w-full object-contain ${portalTransition ? "transition-transform duration-500 ease-in-out" : "transition-none"}`}
+//                   style={{ transform: `translateX(${(index - portalSlide) * 100}%)` }}
+//                   onTransitionEnd={() => {
+//                     if (index !== portalSlide) return;
+//                     if (portalSlide === 0 || portalSlide === LOOP_IMAGES.length - 1) {
+//                       const resetTo = portalSlide === 0 ? PORTAL_IMAGES.length : 1;
+//                       setPortalTransition(false);
+//                       setPortalSlide(resetTo);
+//                       // Let the browser commit the clone reset without animation,
+//                       // then re-enable transitions on the next paint.
+//                       requestAnimationFrame(() => {
+//                         requestAnimationFrame(() => setPortalTransition(true));
+//                       });
+//                     }
+//                   }}
+//                 />
+//               ))}
+//             </div>
+
+// <button
+//         type="button"
+//         aria-label="Previous Head Office screen"
+//         onClick={() =>
+//           setPortalSlide((current) => current - 1)
+//         }
+//         className="hidden @desk:grid absolute left-3 @desk:left-[-2.5rem] top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-night/75 text-white shadow-lg ring-1 ring-white/20 transition hover:bg-night"
+//       >
+//         <span aria-hidden="true" className="text-2xl leading-none">‹</span>
+//       </button>
+//       <button
+//         type="button"
+//         aria-label="Next Head Office screen"
+//         onClick={() =>
+//           setPortalSlide((current) => current + 1)
+//         }
+//         className="hidden @desk:grid absolute right-3 @desk:right-[-2.5rem] top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-night/75 text-white shadow-lg ring-1 ring-white/20 transition hover:bg-night"
+//       >
+//         <span aria-hidden="true" className="text-2xl leading-none">›</span>
+//       </button>
+
+//             <div className="flex justify-center gap-2 pt-3">
+//               {PORTAL_IMAGES.map((src, index) => (
+//                 <button
+//                   key={src}
+//                   type="button"
+//                   aria-label={`Show Head Office screen ${index + 1}`}
+//                   aria-current={portalSlide === index + 1 || (portalSlide === 0 && index === PORTAL_IMAGES.length - 1) || (portalSlide === LOOP_IMAGES.length - 1 && index === 0)}
+//                   onClick={() => {
+//                     setPortalTransition(true);
+//                     setPortalSlide(index + 1);
+//                   }}
+//                   className={`h-2 rounded-full transition-all duration-300 ${portalSlide === index + 1 || (portalSlide === 0 && index === PORTAL_IMAGES.length - 1) || (portalSlide === LOOP_IMAGES.length - 1 && index === 0) ? "w-6 bg-white" : "w-2 bg-white/40 hover:bg-white/70"}`}
+//                 />
+//               ))}
+//             </div>
+//           </div>
+//         </div>
+//         </div>
+
+//         {/* <ul className="mx-auto mt-12 grid max-w-[1080px] gap-x-8 gap-y-3 text-[14.5px] font-semibold text-white/80 @md:grid-cols-2 @desk:grid-cols-4">
+//           {[
+//             "Live tournament overview",
+//             "Team and player performance",
+//             "Leaders and top scorers",
+//             "Head Office reports",
+//           ].map((x) => (
+//             <li
+//               key={x}
+//               className="flex items-center gap-2.5 border-t border-white/10 pt-3"
+//             >
+//               <Icon name="check" className="h-4 w-4 text-gold" stroke={2.4} />
+//               {x}
+//             </li>
+//           ))}
+//         </ul> */}
+//       </div>
+//     </section>
+//   );
+// }
+
 export function Dashboard() {
   const [portalSlide, setPortalSlide] = useState(1);
   const [portalTransition, setPortalTransition] = useState(true);
   const touchStartX = useRef(0);
   const touchStartY = useRef(0);
+  
+  // Refs for auto-rotate logic
+  const pausedRef = useRef(false);
+  const slideRef = useRef(1);
+
+  // Keep slideRef in sync with state
+  useEffect(() => {
+    slideRef.current = portalSlide;
+  }, [portalSlide]);
+
+  // Auto-rotate every 4s
+  useEffect(() => {
+    const id = setInterval(() => {
+      if (pausedRef.current) return;
+      setPortalTransition(true);
+      setPortalSlide(slideRef.current + 1);
+    }, 4000);
+    return () => clearInterval(id);
+  }, []);
+
+  const handleHold = () => {
+    pausedRef.current = true;
+  };
+
+  const handleRelease = () => {
+    pausedRef.current = false;
+  };
+
   return (
     <section
       id="dashboard"
@@ -196,17 +379,24 @@ export function Dashboard() {
               onPointerDown={(e) => {
                 touchStartX.current = e.clientX;
                 touchStartY.current = e.clientY;
+                handleHold();
               }}
               onPointerUp={(e) => {
                 const dx = e.clientX - touchStartX.current;
                 const dy = e.clientY - touchStartY.current;
                 if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+                  setPortalTransition(true);
                   setPortalSlide((current) => current + (dx < 0 ? 1 : -1));
                 }
+                handleRelease();
               }}
               onPointerCancel={() => {
                 touchStartX.current = 0;
                 touchStartY.current = 0;
+                handleRelease();
+              }}
+              onPointerLeave={() => {
+                handleRelease();
               }}
             >
               {/* Invisible sizing image keeps the carousel height stable. */}
@@ -242,26 +432,28 @@ export function Dashboard() {
               ))}
             </div>
 
-<button
-        type="button"
-        aria-label="Previous Head Office screen"
-        onClick={() =>
-          setPortalSlide((current) => current - 1)
-        }
-        className="hidden @desk:grid absolute left-3 @desk:left-[-2.5rem] top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-night/75 text-white shadow-lg ring-1 ring-white/20 transition hover:bg-night"
-      >
-        <span aria-hidden="true" className="text-2xl leading-none">‹</span>
-      </button>
-      <button
-        type="button"
-        aria-label="Next Head Office screen"
-        onClick={() =>
-          setPortalSlide((current) => current + 1)
-        }
-        className="hidden @desk:grid absolute right-3 @desk:right-[-2.5rem] top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-night/75 text-white shadow-lg ring-1 ring-white/20 transition hover:bg-night"
-      >
-        <span aria-hidden="true" className="text-2xl leading-none">›</span>
-      </button>
+            <button
+              type="button"
+              aria-label="Previous Head Office screen"
+              onClick={() => {
+                setPortalTransition(true);
+                setPortalSlide((current) => current - 1);
+              }}
+              className="hidden @desk:grid absolute left-3 @desk:left-[-2.5rem] top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-night/75 text-white shadow-lg ring-1 ring-white/20 transition hover:bg-night"
+            >
+              <span aria-hidden="true" className="text-2xl leading-none">‹</span>
+            </button>
+            <button
+              type="button"
+              aria-label="Next Head Office screen"
+              onClick={() => {
+                setPortalTransition(true);
+                setPortalSlide((current) => current + 1);
+              }}
+              className="hidden @desk:grid absolute right-3 @desk:right-[-2.5rem] top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-night/75 text-white shadow-lg ring-1 ring-white/20 transition hover:bg-night"
+            >
+              <span aria-hidden="true" className="text-2xl leading-none">›</span>
+            </button>
 
             <div className="flex justify-center gap-2 pt-3">
               {PORTAL_IMAGES.map((src, index) => (
@@ -282,22 +474,7 @@ export function Dashboard() {
         </div>
         </div>
 
-        {/* <ul className="mx-auto mt-12 grid max-w-[1080px] gap-x-8 gap-y-3 text-[14.5px] font-semibold text-white/80 @md:grid-cols-2 @desk:grid-cols-4">
-          {[
-            "Live tournament overview",
-            "Team and player performance",
-            "Leaders and top scorers",
-            "Head Office reports",
-          ].map((x) => (
-            <li
-              key={x}
-              className="flex items-center gap-2.5 border-t border-white/10 pt-3"
-            >
-              <Icon name="check" className="h-4 w-4 text-gold" stroke={2.4} />
-              {x}
-            </li>
-          ))}
-        </ul> */}
+        {/* ... commented out list ... */}
       </div>
     </section>
   );
