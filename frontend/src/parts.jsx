@@ -101,7 +101,7 @@ export function SectionHead({ eyebrow, title, intro, dark = false, children }) {
         <div className="@desk:col-span-12">
           {intro && (
             <p
-              className={`max-w-[46ch] text-[1.05rem] leading-relaxed @desk:max-w-[60ch] ${dark ? "text-white/70" : "text-muted"}`}
+              className={`max-w-[46ch] text-[1.05rem] leading-relaxed @desk:max-w-[100%] ${dark ? "text-white/70" : "text-muted"}`}
             >
               {intro}
             </p>

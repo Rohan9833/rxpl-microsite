@@ -32,7 +32,9 @@ export function Nav() {
   };
   return (
     <header className="sticky top-0 z-40 bg-white shadow-[0_10px_30px_-18px_rgba(14,8,38,.6)] backdrop-blur-xl">
-      <div className="mx-auto flex h-[72px] max-w-[1240px] items-center gap-6 px-5 @tab:h-[80px] @tab:px-10">
+      <div className="mx-auto flex h-[72px] max-w-[1240px] items-center gap-6 px-5 @tab:h-[80px] @tab:px-10 lg:flex justify-between">
+        {/* <img src="Productbydigilateral.png" alt="Product by digiLATERAL" /> */}
+        
         <button
           onClick={() => jump("top")}
           aria-label="RxPL home"
@@ -45,7 +47,7 @@ export function Nav() {
           />
         </button>
         <nav
-          className="ml-auto hidden items-center gap-1 @desk:flex"
+          className="ml-auto hidden items-center gap-1 @desk:flex lg:ml-0"
           aria-label="Sections"
         >
           {NAV.map(([id, label]) => (
@@ -59,17 +61,18 @@ export function Nav() {
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-2 @desk:ml-2">
+          <img
+            src="/assets/Productbydigilateral.png"
+            alt="Product by digiLATERAL"
+            className="h-[31px] w-auto max-w-[118px] object-contain @tab:h-9 "
+          />
           <button
             onClick={() => jump("demo")}
             className="btn-primary hidden h-10 items-center justify-center rounded-full px-4 font-display text-[13.5px] font-bold leading-none text-white @tab:px-5 @desk:inline-flex"
           >
             Request Demo
           </button>
-          <img
-            src="/assets/Productbydigilateral.png"
-            alt="Product by digiLATERAL"
-            className="h-[41.6px] w-auto max-w-[118px] object-contain @tab:h-9 @desk:hidden"
-          />
+          
           <button
             onClick={() => setOpen(!open)}
             aria-expanded={open}
@@ -93,9 +96,9 @@ export function Nav() {
               className="flex w-full items-center justify-between border-b border-ink/10 py-4 text-left font-display text-lg font-bold text-ink"
             >
               <span>
-                <span className="mr-3 font-score text-sm text-magenta tnum">
+                {/* <span className="mr-3 font-score text-sm text-magenta tnum">
                   {String(i + 1).padStart(2, "0")}
-                </span>
+                </span> */}
                 {label}
               </span>
               <Icon name="chevron" className="h-4 w-4 text-ink/30" />
@@ -547,6 +550,9 @@ function Ticker() {
             <span className="shrink-0 text-sm font-semibold text-white/70">
               Doctor conversion
             </span>
+            <span className=" shrink-0 text-sm text-white/45 @desk:block">
+          Scoring rules set by your company
+        </span>
           </div>
           <div
             className="ticker-set flex shrink-0 items-center gap-2"
@@ -573,6 +579,9 @@ function Ticker() {
             <span className="shrink-0 text-sm font-semibold text-white/70">
               Doctor conversion
             </span>
+            <span className=" shrink-0 text-sm text-white/45 @desk:block">
+          Scoring rules set by your company
+        </span>
           </div>
         </div>
       </div>
@@ -617,7 +626,7 @@ const STEPS = [
   {
     icon: "sliders",
     title: "Scoring Rules",
-    text: "Brand Manager decides what each activity and/or Brand is worth on the scoreboard.",
+    text: "Brand Manager decides what each activity and/or brand is worth on the scoreboard.",
   },
   {
     icon: "bat",
@@ -715,7 +724,7 @@ function StepVisual({ i }) {
     return (
       <div className="flex items-center justify-between rounded-lg bg-lavender px-3 py-2 text-[12px] font-semibold text-ink">
         <span>Brand B Rx</span>
-        <span className="font-score text-base font-bold text-magenta">= 6</span>
+        <span className="font-score text-base font-bold text-magenta">= 6 Runs</span>
       </div>
     );
   if (i === 2)
@@ -740,7 +749,7 @@ function StepVisual({ i }) {
   // Step 4 — Team Competition: same 3‑column grid on all screens
   return (
     <div className="grid grid-cols-3 gap-1.5">
-      {["Quarterfinals", "Semifinals", "Finals"].map((stage) => (
+      {["Quarter Finals", "Semi-finals", "Finals"].map((stage) => (
         <span
           key={stage}
           className="rounded-md bg-lavender px-1.5 py-1.5 text-center text-[9px] font-bold leading-none text-royal"
@@ -769,7 +778,7 @@ export function HowItWorks() {
         <SectionHead
           eyebrow="How RxPL works"
           title="Every Activity Counts. Every Run Matters."
-          intro="RxPL is a Pharma activity engagement platform built around cricket-style competition. It is not fantasy cricket, betting, a CRM or a sales report."
+          intro="RxPL is a Pharma activity engagement platform built around cricket-style competition."
         />
         <ol className="relative mt-5 grid gap-4 @desk:grid-cols-4 @desk:gap-5">
           <div className="flowline absolute left-[12%] right-[12%] top-[38px] hidden h-[2px] opacity-50 @desk:block" />
