@@ -209,15 +209,6 @@ export function Dashboard() {
                 touchStartY.current = 0;
               }}
             >
-              onTransitionEnd={(e) => {
-                if (e.target !== e.currentTarget) return;
-                if (portalSlide === 0 || portalSlide === LOOP_IMAGES.length - 1) {
-                  const resetTo = portalSlide === 0 ? PORTAL_IMAGES.length : 1;
-                  setPortalTransition(false);
-                  setPortalSlide(resetTo);
-                  requestAnimationFrame(() => setPortalTransition(true));
-                }
-              }}
               {/* Invisible sizing image keeps the carousel height stable. */}
               <img
                 src={PORTAL_IMAGES[0]}
@@ -234,6 +225,15 @@ export function Dashboard() {
                   aria-hidden={index === 0 || index === LOOP_IMAGES.length - 1 ? "true" : undefined}
                   className={`absolute inset-0 h-full w-full object-contain ${portalTransition ? "transition-transform duration-500 ease-in-out" : "transition-none"}`}
                   style={{ transform: `translateX(${(index - portalSlide) * 100}%)` }}
+                  onTransitionEnd={() => {
+                    if (index !== portalSlide) return;
+                    if (portalSlide === 0 || portalSlide === LOOP_IMAGES.length - 1) {
+                      const resetTo = portalSlide === 0 ? PORTAL_IMAGES.length : 1;
+                      setPortalTransition(false);
+                      setPortalSlide(resetTo);
+                      requestAnimationFrame(() => setPortalTransition(true));
+                    }
+                  }}
                 />
               ))}
             </div>
