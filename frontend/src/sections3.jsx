@@ -359,7 +359,7 @@ export function Benefits() {
             </p>
           </div>
         </div>
-        <ol className="@desk:col-span-7 @desk:pl-8">
+        <ol className="@desk:col-span-7 @desk:pl-[6rem]">
           {BENEFITS.map(([t, d, link, id], i) => (
             <li
               key={t}
@@ -658,7 +658,8 @@ export function Demo() {
 
 export function Footer() {
   const links = [
-    ["how", "How it works"],
+    ["how", "How it Works"],
+    ["scoring","Scoring"],
     ["app", "App"],
     ["dashboard", "Head Office"],
   ];

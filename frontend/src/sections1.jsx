@@ -16,7 +16,7 @@ export const go = (id) => {
 };
 
 const NAV = [
-  ["how", "How it works"],
+  ["how", "How it Works"],
   ["scoring", "Scoring"],
   // ["tournament", "Tournament"],
   ["app", "App"],
@@ -859,7 +859,7 @@ export function Scoring() {
               They Score the Runs.
             </>
           }
-          intro="Every client sets its own scoring. Decide which activities matter most and what each one is worth on the scoreboard."
+          intro="Every client sets their own scoring. Decide which activities matter most and what each one is worth on the scoreboard."
         />
 
         <div className="mt-5 flex flex-col gap-6 @desk:mt-0 @desk:flex-1">

@@ -166,7 +166,7 @@ export function DesignSystem() {
         <Block title="Navigation" note="Sticky white bar, 80px (72px on mobile), with a 3px Indigo → Magenta → Violet rule that hands over to the dark hero.">
           <div className="space-y-3">
             <div className="overflow-hidden rounded-2xl ring-1 ring-ink/10">
-              <div className="flex h-[64px] items-center gap-4 bg-white px-4"><img src="/assets/rxpl-logo.png" alt="" className="h-12 w-auto" /><span className="ml-auto hidden gap-4 text-[13px] font-semibold text-ink/70 @tab:flex"><span>How it works</span><span>Scoring</span><span>Tournament</span><span>App</span></span><span className="btn-primary rounded-full px-4 py-2 text-[13px] font-bold text-white">Request Demo</span></div>
+              <div className="flex h-[64px] items-center gap-4 bg-white px-4"><img src="/assets/rxpl-logo.png" alt="" className="h-12 w-auto" /><span className="ml-auto hidden gap-4 text-[13px] font-semibold text-ink/70 @tab:flex"><span>How it Works</span><span>Scoring</span><span>Tournament</span><span>App</span></span><span className="btn-primary rounded-full px-4 py-2 text-[13px] font-bold text-white">Request Demo</span></div>
               <div className="h-[3px] bg-gradient-to-r from-indigo via-magenta to-violet" />
               <div className="h-10 bg-night" />
             </div>

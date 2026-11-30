@@ -55,7 +55,7 @@ export const SCORING = [
 ];
 
 export const SCREENS = [
-  { id: 'profile', src: '/assets/app-player-profile.png', title: 'Player Profile', text: 'Every MR gets a personal scorecard with runs, boundaries and recent form.' },
+  { id: 'profile', src: '/assets/app-player-profile.png', title: 'Player Profile', text: 'Every MR gets a personal scorecard with runs, boundaries and their recent form.' },
   { id: 'compare', src: '/assets/app-compare-players.png', title: 'Player vs Player', text: 'Head-to-head comparison that keeps the competition personal.' },
   { id: 'match', src: '/assets/app-match-scorecard.png', title: 'Match Centre', text: 'Live, upcoming and previous matches with full scorecards.' },
 ];

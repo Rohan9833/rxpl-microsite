@@ -366,18 +366,242 @@ export function Tournament() {
 
 /* ---------- App showcase ---------- */
 
+// export function AppShowcase() {
+//   const [sel, setSel] = useState(0);
+//   const scroller = useRef(null);
+//   const [slide, setSlide] = useState(0);
+//   const n = SCREENS.length;
+//   const at = (k) => SCREENS[(k + n) % n];
+//   const onScroll = () => {
+//     const el = scroller.current;
+//     if (!el) return;
+//     const physical = Math.round(el.scrollLeft / el.clientWidth);
+//     setSlide(Math.max(0, Math.min(n - 1, physical - 1)));
+//   };
+//   useEffect(() => {
+//     const el = scroller.current;
+//     if (!el) return;
+//     const jumpFromClone = () => {
+//       const physical = Math.round(el.scrollLeft / el.clientWidth);
+//       // Move from the duplicated slides to their matching real slides after scrolling settles.
+//       if (physical === 0)
+//         el.scrollTo({ left: n * el.clientWidth, behavior: "instant" });
+//       else if (physical === n + 1)
+//         el.scrollTo({ left: el.clientWidth, behavior: "instant" });
+//     };
+//     el.addEventListener("scrollend", jumpFromClone);
+//     el.scrollTo({ left: el.clientWidth, behavior: "instant" });
+//     return () => el.removeEventListener("scrollend", jumpFromClone);
+//   }, []);
+//   const toSlide = (k) => {
+//     const el = scroller.current;
+//     if (el)
+//       el.scrollTo({
+//         left: (((k + n) % n) + 1) * el.clientWidth,
+//         behavior: "smooth",
+//       });
+//   };
+//   const feats = [
+//     ["users", "Player profiles and statistics"],
+//     ["swap", "Head-to-head comparison"],
+//     ["chart", "Matches and leaderboards"],
+//     ["upload", "Quick activity logging"],
+//     ["bell", "Push and in-app notifications"],
+//     ["phone", "iOS and Android apps"],
+//   ];
+//   return (
+//     <section
+//       id="app"
+//       className="section relative overflow-hidden bg-night py-20 text-white @tab:py-28 @desk:h-[115svh] @desk:min-h-0 @desk:overflow-hidden @desk:py-0"
+//     >
+//       <div
+//         className="pointer-events-none absolute inset-0"
+//         style={{
+//           background:
+//             "radial-gradient(50% 40% at 50% 62%, rgba(227,18,122,.28), transparent 70%), radial-gradient(40% 40% at 10% 10%, rgba(122,53,190,.3), transparent 70%)",
+//         }}
+//       />
+//       <div className="relative mx-auto max-w-[1240px] px-5 @tab:px-10 @desk:flex @desk:h-full @desk:flex-col @desk:justify-center @desk:px-8 @desk:py-5">
+//         <SectionHead
+//           dark
+//           eyebrow="THE RxPL APP"
+//           title={
+//             <>
+//               A Premier League Experience.
+//               <br />
+//               In Every Player’s Pocket.
+//             </>
+//           }
+//         >
+//           {/* <p className="max-w-[46ch] text-[0.7rem] leading-relaxed text-white/70">
+//             Every MR gets a profile, a scorecard and a seat in the Match Centre
+//             on iOS and Android.
+//           </p> */}
+//           <div className="mt-4 flex flex-wrap gap-2">
+//             <Tag>
+//               <Icon name="apple" className="h-3.5 w-3.5" />
+//               iOS
+//             </Tag>
+//             <Tag>
+//               <Icon name="android" className="h-3.5 w-3.5" />
+//               Android
+//             </Tag>
+//             <Tag>
+//               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+//               Actual app screens
+//             </Tag>
+//           </div>
+//         </SectionHead>
+
+//         {/* Wide: three phones, selectable */}
+//         <div className="mt-8 hidden @tab:block @desk:mt-4 @desk:flex-1 @desk:min-h-0 @desk:flex @desk:flex-col @desk:justify-center">
+//           <div className="relative flex items-end justify-center gap-[3%] @desk:max-h-[46svh]">
+//             <button
+//               onClick={() => setSel((sel - 1 + n) % n)}
+//               className="w-[17%] max-w-[180px] translate-y-4 -rotate-3 opacity-70 transition hover:opacity-100 @desk:w-[15%] @desk:max-w-[150px] @desk:translate-y-2"
+//               aria-label={`Show ${at(sel - 1).title}`}
+//             >
+//               <Phone
+//                 src={at(sel - 1).src}
+//                 alt={`RxPL app: ${at(sel - 1).title}`}
+//               />
+//               <div className="mt-4 text-center text-[13px] font-bold text-white/60">
+//                 {at(sel - 1).title}
+//               </div>
+//             </button>
+//             <div className="w-[22%] max-w-[220px] @desk:w-[19%] @desk:max-w-[190px]" key={sel}>
+//               <Phone
+//                 src={at(sel).src}
+//                 alt={`RxPL app: ${at(sel).title}`}
+//                 className="pop"
+//               />
+//               <div className="mt-4 text-center font-display text-lg font-extrabold">
+//                 {at(sel).title}
+//               </div>
+//             </div>
+//             <button
+//               onClick={() => setSel((sel + 1) % n)}
+//               className="w-[17%] max-w-[180px] translate-y-4 rotate-3 opacity-70 transition hover:opacity-100 @desk:w-[15%] @desk:max-w-[150px] @desk:translate-y-2"
+//               aria-label={`Show ${at(sel + 1).title}`}
+//             >
+//               <Phone
+//                 src={at(sel + 1).src}
+//                 alt={`RxPL app: ${at(sel + 1).title}`}
+//               />
+//               <div className="mt-4 text-center text-[13px] font-bold text-white/60">
+//                 {at(sel + 1).title}
+//               </div>
+//             </button>
+//           </div>
+//           <div className="mx-auto mt-3 max-w-[52ch] text-center text-[15px] text-white/65 @desk:mt-2 @desk:text-[13px]">
+//             {at(sel).text}
+//           </div>
+//           <div className="mt-5 flex flex-wrap justify-center gap-2 @desk:mt-3">
+//             {SCREENS.map((s, k) => (
+//               <button
+//                 key={s.id}
+//                 onClick={() => setSel(k)}
+//                 aria-pressed={sel === k}
+//                 className={`rounded-full px-4 py-2 text-[13px] font-bold transition ${sel === k ? "bg-white text-ink" : "border border-white/15 text-white/65 hover:border-white/40 hover:text-white"}`}
+//               >
+//                 {s.title}
+//               </button>
+//             ))}
+//           </div>
+//         </div>
+
+//         {/* Compact: swipeable, full-width slides */}
+//         <div className="mt-5 @tab:hidden">
+//           <div
+//             ref={scroller}
+//             onScroll={onScroll}
+//             className="hide-scroll -mx-5 flex snap-x snap-mandatory overflow-x-auto"
+//           >
+//             {[SCREENS[n - 1], ...SCREENS, SCREENS[0]].map((s, k) => (
+//               <figure
+//                 key={`slide-${k}`}
+//                 className="w-full shrink-0 snap-center px-5"
+//               >
+//                 <Phone
+//                   src={s.src}
+//                   alt={`RxPL app: ${s.title}`}
+//                   className="mx-auto w-[59%] max-w-[300px]"
+//                 />
+//                 <figcaption className="mt-5 text-center">
+//                   <div className="font-display text-lg font-extrabold">
+//                     {s.title}
+//                   </div>
+//                   <div className="mx-auto mt-1 max-w-[34ch] text-[14px] text-white/65">
+//                     {s.text}
+//                   </div>
+//                 </figcaption>
+//               </figure>
+//             ))}
+//           </div>
+//           <div className="mt-5 flex items-center justify-center gap-4 @tab:mt-5">
+//             <button
+//               onClick={() => toSlide(slide - 1)}
+//               aria-label="Previous screen"
+//               className="grid h-10 w-10 place-items-center rounded-full border border-white/20"
+//             >
+//               <Icon name="chevron" className="h-4 w-4 rotate-180" />
+//             </button>
+//             <div className="flex gap-1.5">
+//               {SCREENS.map((_, k) => (
+//                 <span
+//                   key={k}
+//                   className={`h-1.5 rounded-full transition-all ${slide === k ? "w-6 bg-pink" : "w-1.5 bg-white/25"}`}
+//                 />
+//               ))}
+//             </div>
+//             <button
+//               onClick={() => toSlide(slide + 1)}
+//               aria-label="Next screen"
+//               className="grid h-10 w-10 place-items-center rounded-full border border-white/20"
+//             >
+//               <Icon name="chevron" className="h-4 w-4" />
+//             </button>
+//           </div>
+//         </div>
+
+//         <ul className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 @md:grid-cols-2 @desk:mt-4 @desk:grid-cols-3">
+//           {feats.map(([ic, label]) => (
+//             <li
+//               key={label}
+//               className="flex items-center gap-4 bg-night px-6 py-5 @desk:gap-3 @desk:px-4 @desk:py-3"
+//             >
+//               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/[.06] text-pink @desk:h-8 @desk:w-8">
+//                 <Icon name={ic} />
+//               </span>
+//               <span className="text-[15px] font-bold">{label}</span>
+//             </li>
+//           ))}
+//         </ul>
+//       </div>
+//     </section>
+//   );
+// }
 export function AppShowcase() {
   const [sel, setSel] = useState(0);
   const scroller = useRef(null);
   const [slide, setSlide] = useState(0);
+  const pausedRef = useRef(false);
+  const slideRef = useRef(0);
   const n = SCREENS.length;
   const at = (k) => SCREENS[(k + n) % n];
+
+  // Keep a ref in sync with slide so the interval callback isn't stale.
+  useEffect(() => {
+    slideRef.current = slide;
+  }, [slide]);
+
   const onScroll = () => {
     const el = scroller.current;
     if (!el) return;
     const physical = Math.round(el.scrollLeft / el.clientWidth);
     setSlide(Math.max(0, Math.min(n - 1, physical - 1)));
   };
+
   useEffect(() => {
     const el = scroller.current;
     if (!el) return;
@@ -393,6 +617,7 @@ export function AppShowcase() {
     el.scrollTo({ left: el.clientWidth, behavior: "instant" });
     return () => el.removeEventListener("scrollend", jumpFromClone);
   }, []);
+
   const toSlide = (k) => {
     const el = scroller.current;
     if (el)
@@ -401,6 +626,54 @@ export function AppShowcase() {
         behavior: "smooth",
       });
   };
+
+  // Auto-rotate every 4s. Skips while the user is holding the carousel.
+  useEffect(() => {
+    const id = setInterval(() => {
+      if (pausedRef.current) return;
+      toSlide(slideRef.current + 1);
+    }, 4000);
+    return () => clearInterval(id);
+  }, []);
+
+  // Pause while the user holds/touches the carousel, resume on release/leave.
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el) return;
+
+    const hold = () => {
+      pausedRef.current = true;
+    };
+    const release = () => {
+      pausedRef.current = false;
+    };
+
+    // Pointer events (mouse / touch / pen)
+    el.addEventListener("pointerdown", hold);
+    el.addEventListener("pointerup", release);
+    el.addEventListener("pointercancel", release);
+    el.addEventListener("pointerleave", release);
+
+    // Touch fallbacks (older mobile browsers)
+    el.addEventListener("touchstart", hold, { passive: true });
+    el.addEventListener("touchend", release, { passive: true });
+    el.addEventListener("touchcancel", release, { passive: true });
+
+    // Catch a pointer released outside the carousel
+    window.addEventListener("pointerup", release);
+
+    return () => {
+      el.removeEventListener("pointerdown", hold);
+      el.removeEventListener("pointerup", release);
+      el.removeEventListener("pointercancel", release);
+      el.removeEventListener("pointerleave", release);
+      el.removeEventListener("touchstart", hold);
+      el.removeEventListener("touchend", release);
+      el.removeEventListener("touchcancel", release);
+      window.removeEventListener("pointerup", release);
+    };
+  }, []);
+
   const feats = [
     ["users", "Player profiles and statistics"],
     ["swap", "Head-to-head comparison"],
@@ -409,6 +682,7 @@ export function AppShowcase() {
     ["bell", "Push and in-app notifications"],
     ["phone", "iOS and Android apps"],
   ];
+
   return (
     <section
       id="app"
@@ -424,12 +698,12 @@ export function AppShowcase() {
       <div className="relative mx-auto max-w-[1240px] px-5 @tab:px-10 @desk:flex @desk:h-full @desk:flex-col @desk:justify-center @desk:px-8 @desk:py-5">
         <SectionHead
           dark
-          eyebrow="The RxPL app"
+          eyebrow="THE RxPL APP"
           title={
             <>
               A Premier League Experience.
               <br />
-              In Every Player’s Pocket.
+              In Every Player's Pocket.
             </>
           }
         >
@@ -469,7 +743,10 @@ export function AppShowcase() {
                 {at(sel - 1).title}
               </div>
             </button>
-            <div className="w-[22%] max-w-[220px] @desk:w-[19%] @desk:max-w-[190px]" key={sel}>
+            <div
+              className="w-[22%] max-w-[220px] @desk:w-[19%] @desk:max-w-[190px]"
+              key={sel}
+            >
               <Phone
                 src={at(sel).src}
                 alt={`RxPL app: ${at(sel).title}`}
@@ -510,7 +787,7 @@ export function AppShowcase() {
           </div>
         </div>
 
-        {/* Compact: swipeable, full-width slides */}
+        {/* Compact: swipeable, full-width slides (auto-rotating, pause on hold) */}
         <div className="mt-5 @tab:hidden">
           <div
             ref={scroller}
@@ -538,7 +815,7 @@ export function AppShowcase() {
               </figure>
             ))}
           </div>
-          <div className="mt-12 flex items-center justify-center gap-4 @tab:mt-5">
+          <div className="mt-5 flex items-center justify-center gap-4 @tab:mt-5">
             <button
               onClick={() => toSlide(slide - 1)}
               aria-label="Previous screen"
