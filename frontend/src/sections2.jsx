@@ -500,10 +500,11 @@ export function AppShowcase() {
             </button>
             <div className="flex min-w-0 flex-1 flex-col items-center justify-center text-center">
               <div className="relative flex w-full justify-center overflow-hidden">
-                <div className="flex w-full transition-transform duration-500 ease-in-out"
-                  style={{ transform: `translateX(-${sel * 100}%)` }}>
+                <div className="flex transition-transform duration-500 ease-in-out"
+                  style={{ width: `${n * 100}%`, transform: `translateX(-${sel * (100 / n)}%)` }}>
                   {SCREENS.map((s) => (
-                    <div key={s.id} className="flex w-full shrink-0 justify-center px-3">
+                    <div key={s.id} className="flex shrink-0 justify-center px-3"
+                      style={{ width: `${100 / n}%` }}>
                       <Phone src={s.src} alt={`RxPL app: ${s.title}`} className="mx-auto !w-full !max-w-[360px]" />
                     </div>
                   ))}
