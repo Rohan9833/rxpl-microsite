@@ -368,6 +368,8 @@ export function Tournament() {
 
 export function AppShowcase() {
   const [sel, setSel] = useState(0);
+  const [desktopPos, setDesktopPos] = useState(1);
+  const [desktopAnimating, setDesktopAnimating] = useState(true);
   const scroller = useRef(null);
   const [slide, setSlide] = useState(0);
   const n = SCREENS.length;
@@ -465,29 +467,33 @@ export function AppShowcase() {
           </div>
         </div>
 
-        {/* Desktop: one large screen at a time */}
+        {/* Desktop: seamless looping carousel */}
         <div className="hidden lg:block lg:mt-8">
           <div className="mx-auto flex max-w-[1240px] items-center justify-center gap-8">
-            <button onClick={() => setSel(Math.max(0, sel - 1))} aria-label="Previous app screen" className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-white/20 text-white transition hover:bg-white/10">
+            <button onClick={() => setDesktopPos((p) => p - 1)} aria-label="Previous app screen" className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-white/20 text-white transition hover:bg-white/10">
               <Icon name="chevron" className="h-5 w-5 rotate-180" />
             </button>
             <div className="min-w-0 flex-1 text-center">
               <div className="mx-auto w-full max-w-[640px] overflow-hidden">
-                <div className="flex transition-transform duration-500 ease-in-out" style={{ width: `${n * 100}%`, transform: `translateX(-${sel * (100 / n)}%)` }}>
-                  {SCREENS.map((s) => (
-                    <div key={s.id} className="shrink-0" style={{ width: `${100 / n}%` }}>
-                      <Phone src={s.src} alt={`RxPL app: ${s.title}`} className="mx-auto !w-full !max-w-[640px]" />
+                <div className="flex" style={{ width: (n + 2) * 100 + "%", transform: "translateX(-" + desktopPos * (100 / (n + 2)) + "%)", transition: desktopAnimating ? "transform 500ms ease-in-out" : "none" }}
+                  onTransitionEnd={() => {
+                    if (desktopPos === n + 1) { setDesktopAnimating(false); setDesktopPos(1); requestAnimationFrame(() => requestAnimationFrame(() => setDesktopAnimating(true))); }
+                    else if (desktopPos === 0) { setDesktopAnimating(false); setDesktopPos(n); requestAnimationFrame(() => requestAnimationFrame(() => setDesktopAnimating(true))); }
+                  }}>
+                  {[SCREENS[n - 1], ...SCREENS, SCREENS[0]].map((s, idx) => (
+                    <div key={"desktop-" + idx + "-" + s.id} className="shrink-0" style={{ width: 100 / (n + 2) + "%" }}>
+                      <Phone src={s.src} alt={"RxPL app: " + s.title} className="mx-auto !w-full !max-w-[640px]" />
                     </div>
                   ))}
                 </div>
               </div>
-              <div className="mt-4 font-display text-2xl font-extrabold">{at(sel).title}</div>
-              <div className="mx-auto mt-2 max-w-[52ch] text-[16px] text-white/65">{at(sel).text}</div>
+              <div className="mt-4 font-display text-2xl font-extrabold">{at(desktopPos - 1).title}</div>
+              <div className="mx-auto mt-2 max-w-[52ch] text-[16px] text-white/65">{at(desktopPos - 1).text}</div>
               <div className="mt-5 flex items-center justify-center gap-2">
-                {SCREENS.map((s, k) => <button key={s.id} onClick={() => setSel(k)} aria-label={`Go to ${s.title}`} aria-pressed={sel === k} className={`h-2.5 rounded-full transition-all ${sel === k ? "w-8 bg-white" : "w-2.5 bg-white/35 hover:bg-white/65"}`} />)}
+                {SCREENS.map((s, k) => <button key={s.id} onClick={() => setDesktopPos(k + 1)} aria-label={"Go to " + s.title} aria-pressed={desktopPos - 1 === k} className={`h-2.5 rounded-full transition-all ${desktopPos - 1 === k ? "w-8 bg-white" : "w-2.5 bg-white/35 hover:bg-white/65"}`} />)}
               </div>
             </div>
-            <button onClick={() => setSel(Math.min(n - 1, sel + 1))} aria-label="Next app screen" className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-white/20 text-white transition hover:bg-white/10">
+            <button onClick={() => setDesktopPos((p) => p + 1)} aria-label="Next app screen" className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-white/20 text-white transition hover:bg-white/10">
               <Icon name="chevron" className="h-5 w-5" />
             </button>
           </div>
