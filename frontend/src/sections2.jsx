@@ -458,7 +458,7 @@ export function AppShowcase() {
           <div className="relative flex items-end justify-center gap-[3%] @desk:max-h-[46svh]">
             <button
               onClick={() => setSel((sel - 1 + n) % n)}
-              className="w-[17%] max-w-[180px] translate-y-4 -rotate-3 opacity-70 transition hover:opacity-100 @desk:w-[15%] @desk:max-w-[150px] @desk:translate-y-2"
+              className="w-[19%] max-w-[200px] translate-y-4 -rotate-3 opacity-70 transition hover:opacity-100 @desk:w-[18%] @desk:max-w-[180px] @desk:translate-y-2"
               aria-label={`Show ${at(sel - 1).title}`}
             >
               <Phone
@@ -469,7 +469,7 @@ export function AppShowcase() {
                 {at(sel - 1).title}
               </div>
             </button>
-            <div className="w-[22%] max-w-[220px] @desk:w-[19%] @desk:max-w-[190px]" key={sel}>
+            <div className="w-[26%] max-w-[260px] @desk:w-[24%] @desk:max-w-[230px]" key={sel}>
               <Phone
                 src={at(sel).src}
                 alt={`RxPL app: ${at(sel).title}`}
@@ -481,7 +481,7 @@ export function AppShowcase() {
             </div>
             <button
               onClick={() => setSel((sel + 1) % n)}
-              className="w-[17%] max-w-[180px] translate-y-4 rotate-3 opacity-70 transition hover:opacity-100 @desk:w-[15%] @desk:max-w-[150px] @desk:translate-y-2"
+              className="w-[19%] max-w-[200px] translate-y-4 rotate-3 opacity-70 transition hover:opacity-100 @desk:w-[18%] @desk:max-w-[180px] @desk:translate-y-2"
               aria-label={`Show ${at(sel + 1).title}`}
             >
               <Phone
@@ -525,7 +525,7 @@ export function AppShowcase() {
                 <Phone
                   src={s.src}
                   alt={`RxPL app: ${s.title}`}
-                  className="mx-auto w-[59%] max-w-[300px]"
+                  className="mx-auto w-[72%] max-w-[340px]"
                 />
                 <figcaption className="mt-5 text-center">
                   <div className="font-display text-lg font-extrabold">
