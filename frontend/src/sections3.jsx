@@ -630,7 +630,7 @@ export function Footer() {
           <img
             src="/assets/Productbydigilateral.png"
             alt="digiLATERAL — Think Lateral, Think Digital. Digital solutions for pharma marketeers"
-            className="mt-3 h-12 w-auto lg:h-15"
+            className="mt-3 h-16 w-auto lg:h-20"
           />
         </div>
       </div>
