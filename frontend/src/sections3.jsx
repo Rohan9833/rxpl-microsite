@@ -413,6 +413,246 @@ function validate(f) {
   return e;
 }
 
+// export function Demo() {
+//   const blank = {
+//     name: "",
+//     company: "",
+//     designation: "",
+//     email: "",
+//     mobile: "",
+//     message: "",
+//     website: "",
+//   };
+//   const [f, setF] = useState(blank);
+//   const [err, setErr] = useState({});
+//   const [touched, setTouched] = useState(false);
+//   const [done, setDone] = useState(false);
+//   const [sending, setSending] = useState(false);
+//   const [serverError, setServerError] = useState("");
+//   const upd = (k) => (ev) => {
+//     const nf = { ...f, [k]: ev.target.value };
+//     setF(nf);
+//     setServerError("");
+//     if (touched) setErr(validate(nf));
+//   };
+//   const submit = async (ev) => {
+//     ev.preventDefault();
+//     setTouched(true);
+//     const e = validate(f);
+//     setErr(e);
+//     if (Object.keys(e).length) return;
+
+//     setSending(true);
+//     setServerError("");
+//     try {
+//       const response = await fetch("/api/demo-request", {
+//         method: "POST",
+//         headers: { "Content-Type": "application/json" },
+//         body: JSON.stringify(f),
+//       });
+//       const result = await response.json().catch(() => ({}));
+//       if (!response.ok || !result.success) {
+//         if (result.errors) setErr(result.errors);
+//         else
+//           setServerError(
+//             result.message ||
+//               "We could not send your request. Please try again.",
+//           );
+//         return;
+//       }
+//       setDone(true);
+//     } catch {
+//       setServerError(
+//         "Unable to connect to the server. Please try again in a moment.",
+//       );
+//     } finally {
+//       setSending(false);
+//     }
+//   };
+//   return (
+//     <section
+//       id="demo"
+//       className="section relative overflow-hidden bg-night py-20 text-white @tab:py-28"
+//     >
+//       <div
+//         className="pointer-events-none absolute inset-0"
+//         style={{
+//           background:
+//             "radial-gradient(45% 60% at 0% 30%, rgba(227,18,122,.3), transparent 70%), radial-gradient(50% 60% at 100% 100%, rgba(122,53,190,.45), transparent 70%)",
+//         }}
+//       />
+//       <div
+//         className="beam"
+//         style={{ left: "-4%", transform: "rotate(-24deg)", opacity: 0.5 }}
+//       />
+//       <div className="relative mx-auto grid max-w-[1240px] gap-12 px-5 @tab:px-10 @desk:grid-cols-12">
+//         <div className="col-span-2 @desk:col-span-5">
+//           <div className="eyebrow flex items-center gap-2.5 text-pink">
+//             <span className="h-px w-8 bg-current" />
+//             Request a demo
+//           </div>
+//           <h2 className="h-section mt-4 desktop-two-lines">
+//             Ready to Launch Your Own
+//             <br />
+//             Premier League?
+//           </h2>
+//           <p className="mt-5 max-w-[42ch] text-[1.05rem] leading-relaxed text-white/70">
+//             Engage your field force, activate your brand priorities, and create
+//             a competitive experience across your regions and zones.
+//           </p>
+//           <ul className="mt-8 space-y-3 text-[15px] font-semibold text-white/85">
+//             {[
+//               "See the iOS and Android app in action",
+//               "Walk through scoring rules for your brands",
+//               "Plan teams, zones and tournament format",
+//               "Preview manager approval and Head Office reports",
+//             ].map((x) => (
+//               <li key={x} className="flex items-center gap-3">
+//                 <span className="grid h-6 w-6 place-items-center rounded-full bg-white/10">
+//                   <Icon
+//                     name="check"
+//                     className="h-3.5 w-3.5 text-gold"
+//                     stroke={2.6}
+//                   />
+//                 </span>
+//                 {x}
+//               </li>
+//             ))}
+//           </ul>
+//         </div>
+//         <div className="@desk:col-span-7">
+//           <div className="rounded-3xl bg-white p-6 text-ink shadow-[0_50px_100px_-40px_rgba(0,0,0,.8)] @tab:p-8">
+//             {done ? (
+//               <div className="pop grid min-h-[420px] place-items-center text-center">
+//                 <div>
+//                   <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-royal to-magenta text-white">
+//                     <Icon name="check" className="h-8 w-8" stroke={2.6} />
+//                   </span>
+//                   <h3 className="mt-5 text-2xl font-extrabold">
+//                     Thank you, {f.name.trim().split(" ")[0]}.
+//                   </h3>
+//                   <p className="mx-auto mt-2 max-w-[38ch] text-muted">
+//                     Your demo request has been sent successfully. Our team will
+//                     contact you soon.
+//                   </p>
+//                   <button
+//                     onClick={() => {
+//                       setDone(false);
+//                       setF(blank);
+//                       setTouched(false);
+//                       setErr({});
+//                       setServerError("");
+//                     }}
+//                     className="mt-6 text-[14px] font-bold text-magenta"
+//                   >
+//                     Start over
+//                   </button>
+//                 </div>
+//               </div>
+//             ) : (
+//               <form
+//                 noValidate
+//                 onSubmit={submit}
+//                 className="grid gap-4 @tab:grid-cols-2"
+//               >
+//                 <div
+//                   className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden"
+//                   aria-hidden="true"
+//                 >
+//                   <label htmlFor="f-website">Leave this field empty</label>
+//                   <input
+//                     id="f-website"
+//                     name="website"
+//                     type="text"
+//                     tabIndex="-1"
+//                     autoComplete="off"
+//                     value={f.website}
+//                     onChange={upd("website")}
+//                   />
+//                 </div>
+//                 {FIELDS.map(([k, label, type, ac]) => (
+//                   <div
+//                     key={k}
+//                     className={
+//                       k === "email" || k === "mobile"
+//                         ? ""
+//                         : k === "name"
+//                           ? "@tab:col-span-2"
+//                           : ""
+//                     }
+//                   >
+//                     <label
+//                       htmlFor={`f-${k}`}
+//                       className="text-[13px] font-bold text-ink"
+//                     >
+//                       {label}
+//                     </label>
+//                     <input
+//                       id={`f-${k}`}
+//                       type={type}
+//                       autoComplete={ac}
+//                       value={f[k]}
+//                       onChange={upd(k)}
+//                       aria-invalid={!!err[k]}
+//                       aria-describedby={err[k] ? `e-${k}` : undefined}
+//                       className={`mt-1.5 h-12 w-full rounded-xl border bg-mist px-4 text-[15px] outline-none transition focus:bg-white focus:ring-4 ${err[k] ? "border-rose-400 focus:ring-rose-100" : "border-ink/10 focus:border-violet focus:ring-violet/15"}`}
+//                     />
+//                     {err[k] && (
+//                       <p
+//                         id={`e-${k}`}
+//                         className="mt-1.5 text-[12.5px] font-semibold text-rose-600"
+//                       >
+//                         {err[k]}
+//                       </p>
+//                     )}
+//                   </div>
+//                 ))}
+//                 <div className="@tab:col-span-2">
+//                   <label
+//                     htmlFor="f-message"
+//                     className="text-[13px] font-bold text-ink"
+//                   >
+//                     Message{" "}
+//                     <span className="font-semibold text-muted">(optional)</span>
+//                   </label>
+//                   <textarea
+//                     id="f-message"
+//                     rows="3"
+//                     value={f.message}
+//                     onChange={upd("message")}
+//                     placeholder="Number of MRs, zones, brands you want to focus on…"
+//                     className="mt-1.5 w-full resize-none rounded-xl border border-ink/10 bg-mist px-4 py-3 text-[15px] outline-none transition focus:border-violet focus:bg-white focus:ring-4 focus:ring-violet/15"
+//                   />
+//                 </div>
+//                 <div className="flex flex-col gap-3 @tab:col-span-2 @tab:flex-row @tab:items-center @tab:justify-between">
+//                   {/* <p className="text-[12px] text-muted">
+//                     We use these details only to arrange your demo.
+//                   </p> */}
+//                   {serverError && (
+//                     <p
+//                       role="alert"
+//                       className="text-[12.5px] font-semibold text-rose-600 @tab:col-span-2"
+//                     >
+//                       {serverError}
+//                     </p>
+//                   )}
+//                   <Btn
+//                     type="submit"
+//                     icon="arrow"
+//                     disabled={sending}
+//                     className="h-14 px-8 text-base"
+//                   >
+//                     {sending ? "Sending…" : "Request Demo"}
+//                   </Btn>
+//                 </div>
+//               </form>
+//             )}
+//           </div>
+//         </div>
+//       </div>
+//     </section>
+//   );
+// }
 export function Demo() {
   const blank = {
     name: "",
@@ -486,7 +726,8 @@ export function Demo() {
         style={{ left: "-4%", transform: "rotate(-24deg)", opacity: 0.5 }}
       />
       <div className="relative mx-auto grid max-w-[1240px] gap-12 px-5 @tab:px-10 @desk:grid-cols-12">
-        <div className="col-span-2 @desk:col-span-5">
+        {/* Changed col-span-2 to full width on mobile, and added w-full to ensure it stretches */}
+        <div className="col-span-full w-full @desk:col-span-5">
           <div className="eyebrow flex items-center gap-2.5 text-pink">
             <span className="h-px w-8 bg-current" />
             Request a demo
@@ -520,7 +761,7 @@ export function Demo() {
             ))}
           </ul>
         </div>
-        <div className="@desk:col-span-7">
+        <div className="w-full @desk:col-span-7">
           <div className="rounded-3xl bg-white p-6 text-ink shadow-[0_50px_100px_-40px_rgba(0,0,0,.8)] @tab:p-8">
             {done ? (
               <div className="pop grid min-h-[420px] place-items-center text-center">
@@ -625,9 +866,6 @@ export function Demo() {
                   />
                 </div>
                 <div className="flex flex-col gap-3 @tab:col-span-2 @tab:flex-row @tab:items-center @tab:justify-between">
-                  {/* <p className="text-[12px] text-muted">
-                    We use these details only to arrange your demo.
-                  </p> */}
                   {serverError && (
                     <p
                       role="alert"
@@ -656,53 +894,125 @@ export function Demo() {
 
 /* ---------- Footer ---------- */
 
+// export function Footer() {
+//   const links = [
+//     ["how", "How it Works"],
+//     ["scoring","Scoring"],
+//     ["app", "App"],
+//     ["dashboard", "Head Office"],
+//   ];
+//   return (
+//     <footer className="bg-lavender text-ink">
+//       <div className="mx-auto grid grid-cols-2 max-w-[1240px] gap-10 px-5 py-14 @tab:px-10 @desk:grid-cols-12">
+//         <div className="@desk:col-span-5">
+//           <img
+//             src="/assets/rxpl-logo.png"
+//             alt="RxPL — Rxns • Players • Leaders"
+//             className="h-20 w-auto"
+//           />
+//           <p className="mt-5 max-w-[40ch] text-[14.5px] leading-relaxed text-muted">
+//             RxPL is a cricket-inspired field-force engagement and gamification
+//             platform for pharmaceutical companies. MRs score runs for priority
+//             brand activities and compete in regional teams.
+//           </p>
+//         </div>
+//         <nav className="col-span-1 @desk:col-span-3" aria-label="Footer">
+//           <div className="text-[11px] font-bold uppercase tracking-[.2em] text-muted">
+//             Explore
+//           </div>
+//           <ul className="mt-4 grid grid-cols-1 gap-x-4 gap-y-2.5 text-[14px] font-semibold @desk:grid-cols-1">
+//             {links.map(([id, l]) => (
+//               <li key={id}>
+//                 <button onClick={() => go(id)} className="hover:text-magenta">
+//                   {l}
+//                 </button>
+//               </li>
+//             ))}
+//           </ul>
+//         </nav>
+//         <div className="col-span-1 justify-self-end @desk:col-span-4 @desk:justify-self-auto">
+//           {/* <div className="text-[11px] font-bold uppercase tracking-[.2em] text-muted">See it for your brands</div> */}
+//           {/* <Btn onClick={() => go('demo')} icon="arrow" className="mt-4">Request Demo</Btn> */}
+//           {/* <div className="mt-8 text-[11px] font-bold uppercase tracking-[.2em] text-muted">
+//             A product by
+//           </div> */}
+//           <img
+//             src="/assets/Productbydigilateral.png"
+//             alt="digiLATERAL — Think Lateral, Think Digital. Digital solutions for pharma marketeers"
+//             className="mt-0 h-16 w-auto self-start lg:h-20 @desk:mt-3"
+//           />
+//         </div>
+//       </div>
+//       <div className="border-t border-ink/10">
+//         <div className="mx-auto flex max-w-[1240px] flex-col gap-2 px-5 py-5 text-[12.5px] text-muted @tab:flex-row @tab:items-center @tab:justify-between @tab:px-10">
+//           <span>© 2026 digiLATERAL. All rights reserved.</span>
+//           <a
+//             href="https://digilateral.com/privacy"
+//             className="font-semibold hover:text-ink"
+//           >
+//             Privacy Policy
+//           </a>
+//         </div>
+//       </div>
+//     </footer>
+//   );
+// }
+
 export function Footer() {
   const links = [
     ["how", "How it Works"],
-    ["scoring","Scoring"],
+    ["scoring", "Scoring"],
     ["app", "App"],
     ["dashboard", "Head Office"],
   ];
   return (
     <footer className="bg-lavender text-ink">
-      <div className="mx-auto grid grid-cols-2 max-w-[1240px] gap-10 px-5 py-14 @tab:px-10 @desk:grid-cols-12">
-        <div className="@desk:col-span-5">
-          <img
-            src="/assets/rxpl-logo.png"
-            alt="RxPL — Rxns • Players • Leaders"
-            className="h-20 w-auto"
-          />
-          <p className="mt-5 max-w-[40ch] text-[14.5px] leading-relaxed text-muted">
-            RxPL is a cricket-inspired field-force engagement and gamification
-            platform for pharmaceutical companies. MRs score runs for priority
-            brand activities and compete in regional teams.
-          </p>
-        </div>
-        <nav className="col-span-1 @desk:col-span-3" aria-label="Footer">
-          <div className="text-[11px] font-bold uppercase tracking-[.2em] text-muted">
-            Explore
+      <div className="mx-auto max-w-[1240px] px-5 py-14 @tab:px-10">
+        {/* Mobile: stacked (logo + description, then Explore | digiLATERAL row). Desktop: 12-col grid as before. */}
+        <div className="grid grid-cols-1 gap-10 @desk:grid-cols-12">
+          {/* RxPL logo + description — full width on mobile, col-span-5 on desktop */}
+          <div className="@desk:col-span-5">
+            <img
+              src="/assets/rxpl-logo.png"
+              alt="RxPL — Rxns • Players • Leaders"
+              className="h-20 w-auto"
+            />
+            <p className="mt-5 max-w-[40ch] text-[14.5px] leading-relaxed text-muted">
+              RxPL is a cricket-inspired field-force engagement and gamification
+              platform for pharmaceutical companies. MRs score runs for priority
+              brand activities and compete in regional teams.
+            </p>
           </div>
-          <ul className="mt-4 grid grid-cols-1 gap-x-4 gap-y-2.5 text-[14px] font-semibold @desk:grid-cols-1">
-            {links.map(([id, l]) => (
-              <li key={id}>
-                <button onClick={() => go(id)} className="hover:text-magenta">
-                  {l}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className="col-span-1 justify-self-end @desk:col-span-4 @desk:justify-self-auto">
-          {/* <div className="text-[11px] font-bold uppercase tracking-[.2em] text-muted">See it for your brands</div> */}
-          {/* <Btn onClick={() => go('demo')} icon="arrow" className="mt-4">Request Demo</Btn> */}
-          {/* <div className="mt-8 text-[11px] font-bold uppercase tracking-[.2em] text-muted">
-            A product by
-          </div> */}
-          <img
-            src="/assets/Productbydigilateral.png"
-            alt="digiLATERAL — Think Lateral, Think Digital. Digital solutions for pharma marketeers"
-            className="mt-0 h-16 w-auto self-start lg:h-20 @desk:mt-3"
-          />
+
+          {/* Explore + digiLATERAL grouped into a single row on mobile.
+              On desktop these two become separate grid items via `contents`. */}
+          <div className="grid grid-cols-2 items-start gap-4 @desk:contents">
+            <nav
+              className="col-span-1 @desk:col-span-3"
+              aria-label="Footer"
+            >
+              <div className="text-[11px] font-bold uppercase tracking-[.2em] text-muted">
+                Explore
+              </div>
+              <ul className="mt-4 grid grid-cols-1 gap-x-4 gap-y-2.5 text-[14px] font-semibold @desk:grid-cols-1">
+                {links.map(([id, l]) => (
+                  <li key={id}>
+                    <button onClick={() => go(id)} className="hover:text-magenta">
+                      {l}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <div className="col-span-1 justify-self-end self-start @desk:col-span-4 @desk:justify-self-auto">
+              <img
+                src="/assets/Productbydigilateral.png"
+                alt="digiLATERAL — Think Lateral, Think Digital. Digital solutions for pharma marketeers"
+                className="h-16 w-auto self-start lg:h-20 @desk:mt-3"
+              />
+            </div>
+          </div>
         </div>
       </div>
       <div className="border-t border-ink/10">
