@@ -54,7 +54,7 @@ h1, h2, h3 { text-wrap: balance; font-family: var(--font-display); }
 .led { font-family: "Barlow Condensed", sans-serif; font-weight: 700; color: var(--gold); text-shadow: 0 0 18px rgba(246,205,32,.45); }
 
 .phone { border-radius: 2.6rem; padding: 9px; background: linear-gradient(145deg, #3b3450, #0f0b18 40%, #2a2338); box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 50px 90px -30px rgba(8,3,25,.9), inset 0 0 0 2px #000; }
-.phone img { display: block; width: 100%; border-radius: 2.1rem; aspect-ratio: 622/1342; object-fit: cover; }
+.phone img { display: block; width: 100% !important; height: auto !important; border-radius: 2.1rem; aspect-ratio: auto !important; object-fit: contain !important; }
 
 .btn-primary { background: linear-gradient(100deg, #E3127A, #B4127E 60%, #7A35BE); box-shadow: 0 12px 30px -10px rgba(227,18,122,.7), inset 0 1px 0 rgba(255,255,255,.25); transition: transform .2s ease, box-shadow .2s ease; }
 .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 36px -10px rgba(227,18,122,.85), inset 0 1px 0 rgba(255,255,255,.25); }
