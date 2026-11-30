@@ -18,9 +18,9 @@ export const go = (id) => {
 const NAV = [
   ["how", "How it works"],
   ["scoring", "Scoring"],
-  ["tournament", "Tournament"],
+  // ["tournament", "Tournament"],
   ["app", "App"],
-  ["approval", "Approval"],
+  // ["approval", "Approval"],
   ["dashboard", "Head Office"],
 ];
 
