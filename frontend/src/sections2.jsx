@@ -454,7 +454,7 @@ export function Tournament() {
 //         </SectionHead>
 
 //         {/* Wide: three phones, selectable */}
-//         <div className="mt-8 hidden @tab:block @desk:mt-4 @desk:flex-1 @desk:min-h-0 @desk:flex @desk:flex-col @desk:justify-center">
+//         <div className="mt-8 hidden @tab:block @desk:mt-4 @desk:flex-1 @desk:min-h-0 @desk:flex @desk:flex-col @desk:justify-center" onMouseEnter={() => { pausedRef.current = true; }} onMouseLeave={() => { pausedRef.current = false; }}>
 //           <div className="relative flex items-end justify-center gap-[3%] @desk:max-h-[46svh]">
 //             <button
 //               onClick={() => setSel((sel - 1 + n) % n)}
@@ -919,6 +919,15 @@ export function AppShowcase() {
     }, 4000);
     return () => clearInterval(id);
   }, []);
+
+  // Auto-rotate the desktop showcase as well, advancing the centered phone.
+  useEffect(() => {
+    const id = setInterval(() => {
+      if (pausedRef.current) return;
+      setSel((current) => (current + 1) % n);
+    }, 4000);
+    return () => clearInterval(id);
+  }, [n]);
 
   // Pause while the user holds/touches the carousel, resume on release/leave.
   useEffect(() => {
