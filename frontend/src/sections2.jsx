@@ -453,60 +453,78 @@ export function AppShowcase() {
           </div>
         </SectionHead>
 
-        {/* Wide: three phones, selectable */}
-        <div className="mt-8 hidden @tab:block @desk:mt-4 @desk:flex-1 @desk:min-h-0 @desk:flex @desk:flex-col @desk:justify-center">
-          <div className="relative flex items-end justify-center gap-[3%] @desk:max-h-[46svh]">
+        {/* Tablet layout — kept as-is; desktop uses a larger carousel below */}
+        <div className="mt-8 hidden @tab:block @desk:hidden">
+          <div className="relative flex items-end justify-center gap-[3%]">
             <button
               onClick={() => setSel((sel - 1 + n) % n)}
-              className="w-[19%] max-w-[200px] translate-y-4 -rotate-3 opacity-70 transition hover:opacity-100 @desk:w-[18%] @desk:max-w-[180px] @desk:translate-y-2"
+              className="w-[19%] max-w-[200px] translate-y-4 -rotate-3 opacity-70 transition hover:opacity-100"
               aria-label={`Show ${at(sel - 1).title}`}
             >
-              <Phone
-                src={at(sel - 1).src}
-                alt={`RxPL app: ${at(sel - 1).title}`}
-              />
-              <div className="mt-4 text-center text-[13px] font-bold text-white/60">
-                {at(sel - 1).title}
-              </div>
+              <Phone src={at(sel - 1).src} alt={`RxPL app: ${at(sel - 1).title}`} />
+              <div className="mt-4 text-center text-[13px] font-bold text-white/60">{at(sel - 1).title}</div>
             </button>
-            <div className="w-[26%] max-w-[260px] @desk:w-[24%] @desk:max-w-[230px] lg:" key={sel}>
-              <Phone
-                src={at(sel).src}
-                alt={`RxPL app: ${at(sel).title}`}
-                className="pop"
-              />
-              <div className="mt-4 text-center font-display text-lg font-extrabold">
-                {at(sel).title}
+            <div className="w-[26%] max-w-[260px]" key={sel}>
+              <Phone src={at(sel).src} alt={`RxPL app: ${at(sel).title}`} className="pop" />
+              <div className="mt-4 text-center font-display text-lg font-extrabold">{at(sel).title}</div>
+            </div>
+            <button
+              onClick={() => setSel((sel + 1) % n)}
+              className="w-[19%] max-w-[200px] translate-y-4 rotate-3 opacity-70 transition hover:opacity-100"
+              aria-label={`Show ${at(sel + 1).title}`}
+            >
+              <Phone src={at(sel + 1).src} alt={`RxPL app: ${at(sel + 1).title}`} />
+              <div className="mt-4 text-center text-[13px] font-bold text-white/60">{at(sel + 1).title}</div>
+            </button>
+          </div>
+          <div className="mx-auto mt-3 max-w-[52ch] text-center text-[15px] text-white/65">{at(sel).text}</div>
+          <div className="mt-5 flex flex-wrap justify-center gap-2">
+            {SCREENS.map((s, k) => (
+              <button key={s.id} onClick={() => setSel(k)} aria-pressed={sel === k}
+                className={`rounded-full px-4 py-2 text-[13px] font-bold transition ${sel === k ? "bg-white text-ink" : "border border-white/15 text-white/65 hover:border-white/40 hover:text-white"}`}>
+                {s.title}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Desktop: full-size single-slide carousel */}
+        <div className="hidden @desk:block @desk:mt-5 @desk:flex-1 @desk:min-h-0">
+          <div className="mx-auto flex h-full max-w-[1040px] items-center justify-center gap-8">
+            <button
+              onClick={() => setSel((sel - 1 + n) % n)}
+              aria-label="Previous app screen"
+              className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-white/20 text-white transition hover:bg-white/10"
+            >
+              <Icon name="chevron" className="h-5 w-5 rotate-180" />
+            </button>
+            <div className="flex min-w-0 flex-1 flex-col items-center justify-center text-center">
+              <div className="relative flex w-full justify-center overflow-hidden">
+                <div className="flex w-full transition-transform duration-500 ease-in-out"
+                  style={{ transform: `translateX(-${sel * 100}%)` }}>
+                  {SCREENS.map((s) => (
+                    <div key={s.id} className="flex w-full shrink-0 justify-center px-3">
+                      <Phone src={s.src} alt={`RxPL app: ${s.title}`} className="mx-auto !w-full !max-w-[360px]" />
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="mt-3 font-display text-xl font-extrabold">{at(sel).title}</div>
+              <div className="mx-auto mt-1 max-w-[52ch] text-[14px] text-white/65">{at(sel).text}</div>
+              <div className="mt-4 flex items-center justify-center gap-2">
+                {SCREENS.map((s, k) => (
+                  <button key={s.id} onClick={() => setSel(k)} aria-label={`Go to ${s.title}`} aria-pressed={sel === k}
+                    className={`h-2.5 rounded-full transition-all ${sel === k ? "w-8 bg-white" : "w-2.5 bg-white/35 hover:bg-white/65"}`} />
+                ))}
               </div>
             </div>
             <button
               onClick={() => setSel((sel + 1) % n)}
-              className="w-[19%] max-w-[200px] translate-y-4 rotate-3 opacity-70 transition hover:opacity-100 @desk:w-[18%] @desk:max-w-[180px] @desk:translate-y-2"
-              aria-label={`Show ${at(sel + 1).title}`}
+              aria-label="Next app screen"
+              className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-white/20 text-white transition hover:bg-white/10"
             >
-              <Phone
-                src={at(sel + 1).src}
-                alt={`RxPL app: ${at(sel + 1).title}`}
-              />
-              <div className="mt-4 text-center text-[13px] font-bold text-white/60">
-                {at(sel + 1).title}
-              </div>
+              <Icon name="chevron" className="h-5 w-5" />
             </button>
-          </div>
-          <div className="mx-auto mt-3 max-w-[52ch] text-center text-[15px] text-white/65 @desk:mt-2 @desk:text-[13px]">
-            {at(sel).text}
-          </div>
-          <div className="mt-5 flex flex-wrap justify-center gap-2 @desk:mt-3">
-            {SCREENS.map((s, k) => (
-              <button
-                key={s.id}
-                onClick={() => setSel(k)}
-                aria-pressed={sel === k}
-                className={`rounded-full px-4 py-2 text-[13px] font-bold transition ${sel === k ? "bg-white text-ink" : "border border-white/15 text-white/65 hover:border-white/40 hover:text-white"}`}
-              >
-                {s.title}
-              </button>
-            ))}
           </div>
         </div>
 
