@@ -368,8 +368,6 @@ export function Tournament() {
 
 export function AppShowcase() {
   const [sel, setSel] = useState(0);
-  const [desktopPos, setDesktopPos] = useState(1);
-  const [desktopAnimating, setDesktopAnimating] = useState(true);
   const scroller = useRef(null);
   const [slide, setSlide] = useState(0);
   const n = SCREENS.length;
@@ -378,18 +376,28 @@ export function AppShowcase() {
     const el = scroller.current;
     if (!el) return;
     const physical = Math.round(el.scrollLeft / el.clientWidth);
-    setSlide(Math.max(0, Math.min(n - 1, physical)));
+    setSlide(Math.max(0, Math.min(n - 1, physical - 1)));
   };
   useEffect(() => {
     const el = scroller.current;
     if (!el) return;
-    el.scrollTo({ left: 0, behavior: "instant" });
+    const jumpFromClone = () => {
+      const physical = Math.round(el.scrollLeft / el.clientWidth);
+      // Move from the duplicated slides to their matching real slides after scrolling settles.
+      if (physical === 0)
+        el.scrollTo({ left: n * el.clientWidth, behavior: "instant" });
+      else if (physical === n + 1)
+        el.scrollTo({ left: el.clientWidth, behavior: "instant" });
+    };
+    el.addEventListener("scrollend", jumpFromClone);
+    el.scrollTo({ left: el.clientWidth, behavior: "instant" });
+    return () => el.removeEventListener("scrollend", jumpFromClone);
   }, []);
   const toSlide = (k) => {
     const el = scroller.current;
     if (el)
       el.scrollTo({
-        left: Math.max(0, Math.min(n - 1, k)) * el.clientWidth,
+        left: (((k + n) % n) + 1) * el.clientWidth,
         behavior: "smooth",
       });
   };
@@ -404,7 +412,7 @@ export function AppShowcase() {
   return (
     <section
       id="app"
-      className="section relative overflow-hidden bg-night py-20 text-white @tab:py-28 @desk:min-h-[115svh] @desk:h-auto @desk:overflow-visible @desk:py-8"
+      className="section relative overflow-hidden bg-night py-20 text-white @tab:py-28 @desk:h-[115svh] @desk:min-h-0 @desk:overflow-hidden @desk:py-0"
     >
       <div
         className="pointer-events-none absolute inset-0"
@@ -445,57 +453,60 @@ export function AppShowcase() {
           </div>
         </SectionHead>
 
-        {/* Tablet: three-screen preview */}
-        <div className="mt-8 hidden @tab:block lg:hidden">
-          <div className="relative flex items-end justify-center gap-[3%]">
-            <button onClick={() => setSel((sel - 1 + n) % n)} className="w-[19%] max-w-[200px] translate-y-4 -rotate-3 opacity-70 transition hover:opacity-100" aria-label={`Show ${at(sel - 1).title}`}>
-              <Phone src={at(sel - 1).src} alt={`RxPL app: ${at(sel - 1).title}`} />
-              <div className="mt-4 text-center text-[13px] font-bold text-white/60">{at(sel - 1).title}</div>
-            </button>
-            <div className="w-[26%] max-w-[260px]" key={sel}>
-              <Phone src={at(sel).src} alt={`RxPL app: ${at(sel).title}`} className="pop" />
-              <div className="mt-4 text-center font-display text-lg font-extrabold">{at(sel).title}</div>
-            </div>
-            <button onClick={() => setSel((sel + 1) % n)} className="w-[19%] max-w-[200px] translate-y-4 rotate-3 opacity-70 transition hover:opacity-100" aria-label={`Show ${at(sel + 1).title}`}>
-              <Phone src={at(sel + 1).src} alt={`RxPL app: ${at(sel + 1).title}`} />
-              <div className="mt-4 text-center text-[13px] font-bold text-white/60">{at(sel + 1).title}</div>
-            </button>
-          </div>
-          <div className="mx-auto mt-3 max-w-[52ch] text-center text-[15px] text-white/65">{at(sel).text}</div>
-          <div className="mt-5 flex flex-wrap justify-center gap-2">
-            {SCREENS.map((s, k) => <button key={s.id} onClick={() => setSel(k)} aria-pressed={sel === k} className={`rounded-full px-4 py-2 text-[13px] font-bold transition ${sel === k ? "bg-white text-ink" : "border border-white/15 text-white/65 hover:border-white/40 hover:text-white"}`}>{s.title}</button>)}
-          </div>
-        </div>
-
-        {/* Desktop: seamless looping carousel */}
-        <div className="hidden lg:block lg:mt-8">
-          <div className="mx-auto flex max-w-[1240px] items-center justify-center gap-8">
-            <button onClick={() => setDesktopPos((p) => p - 1)} aria-label="Previous app screen" className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-white/20 text-white transition hover:bg-white/10">
-              <Icon name="chevron" className="h-5 w-5 rotate-180" />
-            </button>
-            <div className="min-w-0 flex-1 text-center">
-              <div className="mx-auto w-full max-w-[640px] overflow-hidden">
-                <div className="flex" style={{ width: (n + 2) * 100 + "%", transform: "translateX(-" + desktopPos * (100 / (n + 2)) + "%)", transition: desktopAnimating ? "transform 500ms ease-in-out" : "none" }}
-                  onTransitionEnd={() => {
-                    if (desktopPos === n + 1) { setDesktopAnimating(false); setDesktopPos(1); requestAnimationFrame(() => requestAnimationFrame(() => setDesktopAnimating(true))); }
-                    else if (desktopPos === 0) { setDesktopAnimating(false); setDesktopPos(n); requestAnimationFrame(() => requestAnimationFrame(() => setDesktopAnimating(true))); }
-                  }}>
-                  {[SCREENS[n - 1], ...SCREENS, SCREENS[0]].map((s, idx) => (
-                    <div key={"desktop-" + idx + "-" + s.id} className="shrink-0" style={{ width: 100 / (n + 2) + "%" }}>
-                      <Phone src={s.src} alt={"RxPL app: " + s.title} className="mx-auto !w-full !max-w-[640px]" />
-                    </div>
-                  ))}
-                </div>
+        {/* Wide: three phones, selectable */}
+        <div className="mt-8 hidden @tab:block @desk:mt-4 @desk:flex-1 @desk:min-h-0 @desk:flex @desk:flex-col @desk:justify-center">
+          <div className="relative flex items-end justify-center gap-[3%] @desk:max-h-[46svh]">
+            <button
+              onClick={() => setSel((sel - 1 + n) % n)}
+              className="w-[17%] max-w-[180px] translate-y-4 -rotate-3 opacity-70 transition hover:opacity-100 @desk:w-[15%] @desk:max-w-[150px] @desk:translate-y-2"
+              aria-label={`Show ${at(sel - 1).title}`}
+            >
+              <Phone
+                src={at(sel - 1).src}
+                alt={`RxPL app: ${at(sel - 1).title}`}
+              />
+              <div className="mt-4 text-center text-[13px] font-bold text-white/60">
+                {at(sel - 1).title}
               </div>
-              <div className="mt-4 font-display text-2xl font-extrabold">{at(desktopPos - 1).title}</div>
-              <div className="mx-auto mt-2 max-w-[52ch] text-[16px] text-white/65">{at(desktopPos - 1).text}</div>
-              <div className="mt-5 flex items-center justify-center gap-2">
-                {SCREENS.map((s, k) => <button key={s.id} onClick={() => setDesktopPos(k + 1)} aria-label={"Go to " + s.title} aria-pressed={desktopPos - 1 === k} className={`h-2.5 rounded-full transition-all ${desktopPos - 1 === k ? "w-8 bg-white" : "w-2.5 bg-white/35 hover:bg-white/65"}`} />)}
+            </button>
+            <div className="w-[22%] max-w-[220px] @desk:w-[19%] @desk:max-w-[190px]" key={sel}>
+              <Phone
+                src={at(sel).src}
+                alt={`RxPL app: ${at(sel).title}`}
+                className="pop"
+              />
+              <div className="mt-4 text-center font-display text-lg font-extrabold">
+                {at(sel).title}
               </div>
             </div>
-            <button onClick={() => setDesktopPos((p) => p + 1)} aria-label="Next app screen" className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-white/20 text-white transition hover:bg-white/10">
-              <Icon name="chevron" className="h-5 w-5" />
+            <button
+              onClick={() => setSel((sel + 1) % n)}
+              className="w-[17%] max-w-[180px] translate-y-4 rotate-3 opacity-70 transition hover:opacity-100 @desk:w-[15%] @desk:max-w-[150px] @desk:translate-y-2"
+              aria-label={`Show ${at(sel + 1).title}`}
+            >
+              <Phone
+                src={at(sel + 1).src}
+                alt={`RxPL app: ${at(sel + 1).title}`}
+              />
+              <div className="mt-4 text-center text-[13px] font-bold text-white/60">
+                {at(sel + 1).title}
+              </div>
             </button>
+          </div>
+          <div className="mx-auto mt-3 max-w-[52ch] text-center text-[15px] text-white/65 @desk:mt-2 @desk:text-[13px]">
+            {at(sel).text}
+          </div>
+          <div className="mt-5 flex flex-wrap justify-center gap-2 @desk:mt-3">
+            {SCREENS.map((s, k) => (
+              <button
+                key={s.id}
+                onClick={() => setSel(k)}
+                aria-pressed={sel === k}
+                className={`rounded-full px-4 py-2 text-[13px] font-bold transition ${sel === k ? "bg-white text-ink" : "border border-white/15 text-white/65 hover:border-white/40 hover:text-white"}`}
+              >
+                {s.title}
+              </button>
+            ))}
           </div>
         </div>
 
@@ -506,7 +517,7 @@ export function AppShowcase() {
             onScroll={onScroll}
             className="hide-scroll -mx-5 flex snap-x snap-mandatory overflow-x-auto"
           >
-            {SCREENS.map((s, k) => (
+            {[SCREENS[n - 1], ...SCREENS, SCREENS[0]].map((s, k) => (
               <figure
                 key={`slide-${k}`}
                 className="w-full shrink-0 snap-center px-5"
@@ -514,7 +525,7 @@ export function AppShowcase() {
                 <Phone
                   src={s.src}
                   alt={`RxPL app: ${s.title}`}
-                  className="mx-auto !w-[100%] !max-w-[334px]"
+                  className="mx-auto w-[59%] max-w-[300px]"
                 />
                 <figcaption className="mt-5 text-center">
                   <div className="font-display text-lg font-extrabold">
