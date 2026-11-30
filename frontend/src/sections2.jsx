@@ -376,28 +376,18 @@ export function AppShowcase() {
     const el = scroller.current;
     if (!el) return;
     const physical = Math.round(el.scrollLeft / el.clientWidth);
-    setSlide(Math.max(0, Math.min(n - 1, physical - 1)));
+    setSlide(Math.max(0, Math.min(n - 1, physical)));
   };
   useEffect(() => {
     const el = scroller.current;
     if (!el) return;
-    const jumpFromClone = () => {
-      const physical = Math.round(el.scrollLeft / el.clientWidth);
-      // Move from the duplicated slides to their matching real slides after scrolling settles.
-      if (physical === 0)
-        el.scrollTo({ left: n * el.clientWidth, behavior: "instant" });
-      else if (physical === n + 1)
-        el.scrollTo({ left: el.clientWidth, behavior: "instant" });
-    };
-    el.addEventListener("scrollend", jumpFromClone);
-    el.scrollTo({ left: el.clientWidth, behavior: "instant" });
-    return () => el.removeEventListener("scrollend", jumpFromClone);
+    el.scrollTo({ left: 0, behavior: "instant" });
   }, []);
   const toSlide = (k) => {
     const el = scroller.current;
     if (el)
       el.scrollTo({
-        left: (((k + n) % n) + 1) * el.clientWidth,
+        left: Math.max(0, Math.min(n - 1, k)) * el.clientWidth,
         behavior: "smooth",
       });
   };
@@ -510,7 +500,7 @@ export function AppShowcase() {
             onScroll={onScroll}
             className="hide-scroll -mx-5 flex snap-x snap-mandatory overflow-x-auto"
           >
-            {[SCREENS[n - 1], ...SCREENS, SCREENS[0]].map((s, k) => (
+            {SCREENS.map((s, k) => (
               <figure
                 key={`slide-${k}`}
                 className="w-full shrink-0 snap-center px-5"
