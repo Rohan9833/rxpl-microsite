@@ -161,7 +161,7 @@ export function Dashboard() {
             "radial-gradient(60% 40% at 50% 100%, rgba(122,53,190,.45), transparent 70%)",
         }}
       />
-      <div className="relative mx-auto max-w-[1240px] px-5 @tab:px-10 @desk:grid @desk:grid-cols-[0.85fr_1.15fr] @desk:items-center @desk:gap-16">
+      <div className="relative mx-auto max-w-[1240px] px-5 @tab:px-10">
         <SectionHead
           dark
           eyebrow="Head Office portal"
@@ -172,10 +172,13 @@ export function Dashboard() {
               Complete Visibility.
             </>
           }
-          intro="Head Office sees every run as it happens: team standings, top performers and reports, without chasing spreadsheets."
         />
 
-        <div className="mx-auto mt-12 max-w-[1080px] @desk:mt-0 @desk:ml-4 @desk:min-w-0 @desk:max-w-none">
+        <div className="mt-8 @desk:mt-10 @desk:flex @desk:items-center @desk:gap-16">
+          <p className="max-w-[46ch] text-[1.05rem] leading-relaxed text-white/70 @desk:w-[40%] @desk:shrink-0">
+            Head Office sees every run as it happens: team standings, top performers and reports, without chasing spreadsheets.
+          </p>
+          <div className="mx-auto mt-8 min-w-0 max-w-[1080px] @desk:mt-0 @desk:flex-1 @desk:max-w-none">
           {/* <div className="mb-4 flex justify-center">
             <IllustrativeBadge>
               Illustrative visualization with sample data, not a screenshot of
@@ -261,6 +264,7 @@ export function Dashboard() {
               ))}
             </div>
           </div>
+        </div>
         </div>
 
         {/* <ul className="mx-auto mt-12 grid max-w-[1080px] gap-x-8 gap-y-3 text-[14.5px] font-semibold text-white/80 @md:grid-cols-2 @desk:grid-cols-4">
