@@ -957,7 +957,7 @@ export function Scoring() {
             </div>
           </div> */}
 
-          <aside className="grid content-start gap-6 @desk:col-span-4">
+          <aside className="grid content-start gap-6 @desk:col-span-4 @desk:col-start-5">
             <div className="glass rounded-3xl p-6">
               <div className="text-[11px] font-bold uppercase tracking-[.2em] text-white/45">
                 Your priorities, your weighting
