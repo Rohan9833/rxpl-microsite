@@ -203,8 +203,8 @@ export function DesignSystem() {
 
         <Block title="Device frames" note="Screens are cropped from the video at 622×1342 and set in a neutral titanium frame.">
           <div className="flex items-end gap-6">
-            <Phone src="/assets/app-player-profile.jpg" alt="RxPL app: Player Profile" className="w-40" />
-            <Phone src="/assets/app-compare-players.jpg" alt="RxPL app: Player vs Player" className="w-32" />
+            <Phone src="/assets/app-player-profile.png" alt="RxPL app: Player Profile" className="w-40" />
+            <Phone src="/assets/app-compare-players.png" alt="RxPL app: Player vs Player" className="w-32" />
             <p className="max-w-[40ch] text-[14px] text-muted">Frame: 42px radius, 9px titanium bezel, deep drop shadow. Never add a second notch or status bar; the screenshots already carry them.</p>
           </div>
         </Block>

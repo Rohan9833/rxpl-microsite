@@ -505,13 +505,13 @@ function HeroVisual() {
       <div className="pointer-events-none absolute inset-x-[12%] top-[12%] hidden aspect-square rounded-full border border-white/10 @desk:block" />
       <div className="absolute left-1/2 top-6 w-[52%] max-w-[250px] -translate-x-[95%] -rotate-[8deg] opacity-80 @desk:top-1/2 @desk:w-[33%] @desk:max-w-[210px] @desk:-translate-x-[90%] @desk:-translate-y-[38%]">
         <Phone
-          src="/assets/app-upcoming-match.jpg"
+          src="/assets/app-upcoming-match.png"
           alt="RxPL app: Upcoming Match card"
         />
       </div>
       <div className="absolute left-1/2 top-0 w-[58%] max-w-[292px] -translate-x-[22%] rotate-[3deg] @desk:top-1/2 @desk:w-[39%] @desk:max-w-[240px] @desk:-translate-x-[18%] @desk:-translate-y-[40%]">
         <Phone
-          src="/assets/app-player-profile.jpg"
+          src="/assets/app-player-profile.png"
           alt="RxPL app: Player Profile for Rohit Borah"
         />
       </div>
