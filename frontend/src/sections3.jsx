@@ -9,7 +9,13 @@ import {
 } from "./parts.jsx";
 import { go } from "./sections1.jsx";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
+
+const PORTAL_IMAGES = [
+  "/assets/RxPLHeadOfficeView1.png",
+  "/assets/RxPLHeadOfficeView2.png",
+  "/assets/RxPLHeadOfficeView3.png",
+];
 
 /* ---------- Head Office dashboard (illustrative) ---------- */
 
@@ -140,6 +146,8 @@ function PortalView({ v }) {
 }
 
 export function Dashboard() {
+  const [portalSlide, setPortalSlide] = useState(0);
+  const touchStartX = useRef(0);
   return (
     <section
       id="dashboard"
@@ -174,42 +182,74 @@ export function Dashboard() {
             </IllustrativeBadge>
           </div> */}
           <div className="rounded-[22px] bg-gradient-to-b from-[#3a3350] to-[#17121f] p-2 shadow-[0_60px_120px_-50px_rgba(0,0,0,.9)] ring-1 ring-white/10 @tab:rounded-[26px] @tab:p-3">
-            <div className="overflow-hidden rounded-[14px] bg-mist text-ink @tab:rounded-[16px]">
-              <div className="flex items-center gap-2 border-b border-ink/10 bg-white px-4 py-2.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
-                <span className="ml-3 flex-1 truncate rounded-md bg-mist px-3 py-1 text-[11px] text-muted">
-                  Head Office Admin Portal
-                </span>
-              </div>
-              <div className="min-w-0 p-4 @tab:p-6">
-                <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
+            <div
+              className="relative overflow-hidden rounded-[14px] bg-white @tab:rounded-[16px]"
+              onTouchStart={(e) => {
+                touchStartX.current = e.touches[0].clientX;
+              }}
+              onTouchEnd={(e) => {
+                const delta = e.changedTouches[0].clientX - touchStartX.current;
+                if (Math.abs(delta) > 45) {
+                  setPortalSlide((current) =>
+                    delta < 0
+                      ? (current + 1) % PORTAL_IMAGES.length
+                      : (current - 1 + PORTAL_IMAGES.length) % PORTAL_IMAGES.length
+                  );
+                }
+              }}
+            >
+              <div
+                className="flex transition-transform duration-500 ease-in-out"
+                style={{ transform: `translateX(-${portalSlide * 100}%)` }}
+              >
+                {PORTAL_IMAGES.map((src, index) => (
+                  <div key={src} className="w-full shrink-0">
                     <img
-                      src="/assets/rxpl-logo.png"
-                      alt="RxPL logo"
-                      className="h-11 w-auto"
+                      src={src}
+                      alt={`RxPL Head Office portal screen ${index + 1}`}
+                      className="block h-auto w-full object-contain"
                     />
-                    <div>
-                      <div className="text-[10px] font-bold uppercase tracking-[.2em] text-muted">
-                        Sample tournament
-                      </div>
-                      <div className="font-display text-xl font-extrabold">
-                        Tournament overview
-                      </div>
-                    </div>
                   </div>
-                  <span className="flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-[11px] font-bold ring-1 ring-ink/10">
-                    <span className="live-dot h-2 w-2 rounded-full bg-magenta" />
-                    Live
-                  </span>
-                </div>
-                <PortalView v="Dashboard" />
+                ))}
               </div>
+
+              <button
+                type="button"
+                aria-label="Previous Head Office screen"
+                onClick={() =>
+                  setPortalSlide((current) =>
+                    (current - 1 + PORTAL_IMAGES.length) % PORTAL_IMAGES.length
+                  )
+                }
+                className="absolute left-3 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-night/75 text-white shadow-lg ring-1 ring-white/20 transition hover:bg-night"
+              >
+                <span aria-hidden="true" className="text-2xl leading-none">‹</span>
+              </button>
+              <button
+                type="button"
+                aria-label="Next Head Office screen"
+                onClick={() =>
+                  setPortalSlide((current) => (current + 1) % PORTAL_IMAGES.length)
+                }
+                className="absolute right-3 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-night/75 text-white shadow-lg ring-1 ring-white/20 transition hover:bg-night"
+              >
+                <span aria-hidden="true" className="text-2xl leading-none">›</span>
+              </button>
+            </div>
+
+            <div className="flex justify-center gap-2 pt-3">
+              {PORTAL_IMAGES.map((src, index) => (
+                <button
+                  key={src}
+                  type="button"
+                  aria-label={`Show Head Office screen ${index + 1}`}
+                  aria-current={portalSlide === index}
+                  onClick={() => setPortalSlide(index)}
+                  className={`h-2 rounded-full transition-all duration-300 ${portalSlide === index ? "w-6 bg-white" : "w-2 bg-white/40 hover:bg-white/70"}`}
+                />
+              ))}
             </div>
           </div>
-          <div className="mx-auto hidden h-3 w-[110%] -translate-x-[4.5%] rounded-b-[18px] bg-gradient-to-b from-[#4a4360] to-[#1d1726] @desk:block" />
         </div>
 
         {/* <ul className="mx-auto mt-12 grid max-w-[1080px] gap-x-8 gap-y-3 text-[14.5px] font-semibold text-white/80 @md:grid-cols-2 @desk:grid-cols-4">
