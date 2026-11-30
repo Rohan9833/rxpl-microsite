@@ -178,11 +178,11 @@ export function Dashboard() {
           }
         />
 
-        <div className="mt-8 @desk:mt-10 @desk:flex @desk:items-start @desk:gap-16">
-          <p className="max-w-[46ch] text-[1.05rem] leading-relaxed text-white/70 @desk:w-[40%] @desk:shrink-0">
+        <div className="mt-8 @desk:mt-10 @desk:flex @desk:items-start @desk:gap-10">
+          <p className="max-w-[46ch] text-[1.05rem] leading-relaxed text-white/70 @desk:w-[35%] @desk:shrink-0">
             Head Office sees every run as it happens: team standings, top performers and reports, without chasing spreadsheets.
           </p>
-          <div className="mx-auto mt-8 min-w-0 max-w-[1080px] @desk:mt-0 @desk:flex-1 @desk:max-w-none @desk:pb-8">
+          <div className="mx-auto mt-8 min-w-0 max-w-[1080px] @desk:mt-0 @desk:flex-1 @desk:max-w-none @desk:w-[110%] @desk:translate-x-[-4%] @desk:pb-8">
           {/* <div className="mb-4 flex justify-center">
             <IllustrativeBadge>
               Illustrative visualization with sample data, not a screenshot of
@@ -224,7 +224,7 @@ export function Dashboard() {
                   alt={index === 0 || index === LOOP_IMAGES.length - 1 ? "" : `RxPL Head Office portal screen ${index}`}
                   aria-hidden={index === 0 || index === LOOP_IMAGES.length - 1 ? "true" : undefined}
                   className={`absolute inset-0 h-full w-full object-contain ${portalTransition ? "transition-transform duration-500 ease-in-out" : "transition-none"}`}
-                  style={{ transform: `translateX(${(index - portalSlide) * 100}%)`, scale: "1.06" }}
+                  style={{ transform: `translateX(${(index - portalSlide) * 100}%)` }}
                   onTransitionEnd={() => {
                     if (index !== portalSlide) return;
                     if (portalSlide === 0 || portalSlide === LOOP_IMAGES.length - 1) {
