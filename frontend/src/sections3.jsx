@@ -152,7 +152,7 @@ export function Dashboard() {
             "radial-gradient(60% 40% at 50% 100%, rgba(122,53,190,.45), transparent 70%)",
         }}
       />
-      <div className="relative mx-auto max-w-[1240px] px-5 @tab:px-10">
+      <div className="relative mx-auto max-w-[1240px] px-5 @tab:px-10 @desk:grid @desk:grid-cols-[0.85fr_1.15fr] @desk:items-center @desk:gap-12">
         <SectionHead
           dark
           eyebrow="Head Office portal"
@@ -166,7 +166,7 @@ export function Dashboard() {
           intro="Head Office sees every run as it happens: team standings, top performers and reports, without chasing spreadsheets."
         />
 
-        <div className="mx-auto mt-12 max-w-[1080px]">
+        <div className="mx-auto mt-12 max-w-[1080px] @desk:mt-0 @desk:max-w-none">
           {/* <div className="mb-4 flex justify-center">
             <IllustrativeBadge>
               Illustrative visualization with sample data, not a screenshot of
