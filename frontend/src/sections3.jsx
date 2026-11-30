@@ -269,12 +269,12 @@ export function Dashboard() {
                   key={src}
                   type="button"
                   aria-label={`Show Head Office screen ${index + 1}`}
-                  aria-current={portalSlide === index + 1}
+                  aria-current={portalSlide === index + 1 || (portalSlide === 0 && index === PORTAL_IMAGES.length - 1) || (portalSlide === LOOP_IMAGES.length - 1 && index === 0)}
                   onClick={() => {
                     setPortalTransition(true);
                     setPortalSlide(index + 1);
                   }}
-                  className={`h-2 rounded-full transition-all duration-300 ${portalSlide === index + 1 ? "w-6 bg-white" : "w-2 bg-white/40 hover:bg-white/70"}`}
+                  className={`h-2 rounded-full transition-all duration-300 ${portalSlide === index + 1 || (portalSlide === 0 && index === PORTAL_IMAGES.length - 1) || (portalSlide === LOOP_IMAGES.length - 1 && index === 0) ? "w-6 bg-white" : "w-2 bg-white/40 hover:bg-white/70"}`}
                 />
               ))}
             </div>
