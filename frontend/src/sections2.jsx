@@ -468,14 +468,14 @@ export function AppShowcase() {
         {/* Desktop: one large screen at a time */}
         <div className="hidden lg:block lg:mt-8">
           <div className="mx-auto flex max-w-[1240px] items-center justify-center gap-8">
-            <button onClick={() => setSel((sel - 1 + n) % n)} aria-label="Previous app screen" className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-white/20 text-white transition hover:bg-white/10">
+            <button onClick={() => setSel(Math.max(0, sel - 1))} aria-label="Previous app screen" className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-white/20 text-white transition hover:bg-white/10">
               <Icon name="chevron" className="h-5 w-5 rotate-180" />
             </button>
             <div className="min-w-0 flex-1 text-center">
               <div className="mx-auto w-full max-w-[640px] overflow-hidden">
-                <div className="flex transition-transform duration-500 ease-in-out" style={{ transform: `translateX(-${sel * 100}%)` }}>
+                <div className="flex transition-transform duration-500 ease-in-out" style={{ width: `${n * 100}%`, transform: `translateX(-${sel * (100 / n)}%)` }}>
                   {SCREENS.map((s) => (
-                    <div key={s.id} className="w-full shrink-0">
+                    <div key={s.id} className="shrink-0" style={{ width: `${100 / n}%` }}>
                       <Phone src={s.src} alt={`RxPL app: ${s.title}`} className="mx-auto !w-full !max-w-[640px]" />
                     </div>
                   ))}
@@ -487,7 +487,7 @@ export function AppShowcase() {
                 {SCREENS.map((s, k) => <button key={s.id} onClick={() => setSel(k)} aria-label={`Go to ${s.title}`} aria-pressed={sel === k} className={`h-2.5 rounded-full transition-all ${sel === k ? "w-8 bg-white" : "w-2.5 bg-white/35 hover:bg-white/65"}`} />)}
               </div>
             </div>
-            <button onClick={() => setSel((sel + 1) % n)} aria-label="Next app screen" className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-white/20 text-white transition hover:bg-white/10">
+            <button onClick={() => setSel(Math.min(n - 1, sel + 1))} aria-label="Next app screen" className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-white/20 text-white transition hover:bg-white/10">
               <Icon name="chevron" className="h-5 w-5" />
             </button>
           </div>
