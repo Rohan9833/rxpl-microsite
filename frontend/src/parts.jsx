@@ -78,9 +78,9 @@ export function Crest({ t, size = 34 }) {
   );
 }
 
-export function SectionHead({ eyebrow, title, intro, dark = false, children, className = "" }) {
+export function SectionHead({ eyebrow, title, intro, dark = false, children, className = "", layout = "grid" }) {
   return (
-    <div className={`grid gap-3 @desk:grid-cols-12 @desk:items-start ${className}`}>
+    <div className={`grid gap-3 @desk:grid-cols-12 @desk:items-start ${layout === "flex" ? "@desk:!flex @desk:!flex-col @desk:!items-stretch" : ""} ${className}`}>
       <div className="@desk:col-span-12">
         <div
           className={`eyebrow flex items-center gap-2.5 ${dark ? "text-pink" : "text-magenta"}`}
