@@ -846,9 +846,10 @@ export function Scoring() {
             "radial-gradient(60% 50% at 85% 20%, rgba(122,53,190,.35), transparent 70%)",
         }}
       />
-      <div className="relative mx-auto max-w-[1240px] px-5 @tab:px-10 @desk:grid @desk:grid-cols-12 @desk:items-start @desk:gap-8">
+      <div className="relative mx-auto max-w-[1240px] px-5 @tab:px-10 @desk:flex @desk:items-start @desk:gap-12">
         <SectionHead
-          className="@desk:col-span-6"
+          className="@desk:flex-1"
+          layout="flex"
           dark
           eyebrow="Configurable scoring"
           title={
@@ -861,7 +862,7 @@ export function Scoring() {
           intro="Every client sets its own scoring. Decide which activities matter most and what each one is worth on the scoreboard."
         />
 
-        <div className="mt-5 grid gap-6 @desk:col-span-6 @desk:mt-0 @desk:grid-cols-12">
+        <div className="mt-5 flex flex-col gap-6 @desk:mt-0 @desk:flex-1">
           {/* <div className="scoreboard overflow-hidden rounded-3xl @desk:col-span-8">
             <div
               className="flex w-full gap-1 border-b border-white/10 p-1"
@@ -967,7 +968,7 @@ export function Scoring() {
             </div>
           </div> */}
 
-          <aside className="grid content-start gap-6 @desk:col-span-4 @desk:col-start-5">
+          <aside className="flex flex-col gap-6">
             <div className="glass rounded-3xl p-6">
               <div className="text-[11px] font-bold uppercase tracking-[.2em] text-white/45">
                 Your priorities, your weighting
