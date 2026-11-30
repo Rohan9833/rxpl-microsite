@@ -231,7 +231,11 @@ export function Dashboard() {
                       const resetTo = portalSlide === 0 ? PORTAL_IMAGES.length : 1;
                       setPortalTransition(false);
                       setPortalSlide(resetTo);
-                      requestAnimationFrame(() => setPortalTransition(true));
+                      // Let the browser commit the clone reset without animation,
+                      // then re-enable transitions on the next paint.
+                      requestAnimationFrame(() => {
+                        requestAnimationFrame(() => setPortalTransition(true));
+                      });
                     }
                   }}
                 />
@@ -270,7 +274,7 @@ export function Dashboard() {
                     setPortalTransition(true);
                     setPortalSlide(index + 1);
                   }}
-                  className={`h-2 rounded-full transition-all duration-300 ${portalSlide === index ? "w-6 bg-white" : "w-2 bg-white/40 hover:bg-white/70"}`}
+                  className={`h-2 rounded-full transition-all duration-300 ${portalSlide === index + 1 ? "w-6 bg-white" : "w-2 bg-white/40 hover:bg-white/70"}`}
                 />
               ))}
             </div>
