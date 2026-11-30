@@ -525,7 +525,7 @@ export function AppShowcase() {
                 <Phone
                   src={s.src}
                   alt={`RxPL app: ${s.title}`}
-                  className="mx-auto w-[72%] max-w-[340px]"
+                  className="mx-auto !w-[66%] !max-w-[320px]"
                 />
                 <figcaption className="mt-5 text-center">
                   <div className="font-display text-lg font-extrabold">
