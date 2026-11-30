@@ -289,11 +289,11 @@ export function Benefits() {
             </p>
           </div>
         </div>
-        <ol className="@desk:col-span-7">
+        <ol className="@desk:col-span-7 @desk:pl-8">
           {BENEFITS.map(([t, d, link, id], i) => (
             <li
               key={t}
-              className="group grid grid-cols-[auto_1fr] gap-x-6 border-t border-ink/15 py-8 first:border-t-0 first:pt-0 @tab:gap-x-10"
+              className="group grid grid-cols-[auto_1fr] gap-x-6 border-t border-ink/15 py-8 first:border-t-0 first:pt-0 @tab:gap-x-10 @desk:gap-x-12"
             >
               <span
                 className="font-score text-[64px] font-bold leading-[.8] text-transparent tnum @tab:text-[88px]"
