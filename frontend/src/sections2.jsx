@@ -728,7 +728,7 @@ export function Tournament() {
 //         </SectionHead>
 
 //         {/* Wide: three phones, selectable */}
-//         <div className="mt-8 hidden @tab:block @desk:mt-4 @desk:flex-1 @desk:min-h-0 @desk:flex @desk:flex-col @desk:justify-center">
+//         <div className="mt-8 hidden @tab:block @desk:mt-4 @desk:flex-1 @desk:min-h-0 @desk:flex @desk:flex-col @desk:justify-center" onPointerDown={() => { pausedRef.current = true; }} onPointerUp={() => { pausedRef.current = false; }} onPointerCancel={() => { pausedRef.current = false; }}>
 //           <div className="relative flex items-end justify-center gap-[3%] @desk:max-h-[46svh]">
 //             <button
 //               onClick={() => setSel((sel - 1 + n) % n)}
@@ -941,26 +941,28 @@ export function AppShowcase() {
       pausedRef.current = false;
     };
 
+    // Keep rotation paused for the entire press/hold, even if the finger
+    // moves outside the carousel while scrolling/swiping.
     el.addEventListener("pointerdown", hold);
     el.addEventListener("pointerup", release);
     el.addEventListener("pointercancel", release);
-    el.addEventListener("pointerleave", release);
 
     el.addEventListener("touchstart", hold, { passive: true });
     el.addEventListener("touchend", release, { passive: true });
     el.addEventListener("touchcancel", release, { passive: true });
 
     window.addEventListener("pointerup", release);
+    window.addEventListener("pointercancel", release);
 
     return () => {
       el.removeEventListener("pointerdown", hold);
       el.removeEventListener("pointerup", release);
       el.removeEventListener("pointercancel", release);
-      el.removeEventListener("pointerleave", release);
       el.removeEventListener("touchstart", hold);
       el.removeEventListener("touchend", release);
       el.removeEventListener("touchcancel", release);
       window.removeEventListener("pointerup", release);
+      window.removeEventListener("pointercancel", release);
     };
   }, []);
 
