@@ -248,7 +248,7 @@ export function Dashboard() {
         onClick={() =>
           setPortalSlide((current) => current - 1)
         }
-        className="absolute left-3 @desk:left-[-2.5rem] top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-night/75 text-white shadow-lg ring-1 ring-white/20 transition hover:bg-night"
+        className="hidden @desk:grid absolute left-3 @desk:left-[-2.5rem] top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-night/75 text-white shadow-lg ring-1 ring-white/20 transition hover:bg-night"
       >
         <span aria-hidden="true" className="text-2xl leading-none">‹</span>
       </button>
@@ -258,7 +258,7 @@ export function Dashboard() {
         onClick={() =>
           setPortalSlide((current) => current + 1)
         }
-        className="absolute right-3 @desk:right-[-2.5rem] top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-night/75 text-white shadow-lg ring-1 ring-white/20 transition hover:bg-night"
+        className="hidden @desk:grid absolute right-3 @desk:right-[-2.5rem] top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-night/75 text-white shadow-lg ring-1 ring-white/20 transition hover:bg-night"
       >
         <span aria-hidden="true" className="text-2xl leading-none">›</span>
       </button>
