@@ -9,7 +9,7 @@ import {
 } from "./parts.jsx";
 import { go } from "./sections1.jsx";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 
 const PORTAL_IMAGES = [
   "/assets/RxPLHeadOfficeView1.png",
