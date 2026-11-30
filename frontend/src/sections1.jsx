@@ -68,7 +68,7 @@ export function Nav() {
           <img
             src="/assets/Productbydigilateral.png"
             alt="Product by digiLATERAL"
-            className="h-8 w-auto max-w-[118px] object-contain @tab:h-9 @desk:hidden"
+            className="h-[41.6px] w-auto max-w-[118px] object-contain @tab:h-9 @desk:hidden"
           />
           <button
             onClick={() => setOpen(!open)}
