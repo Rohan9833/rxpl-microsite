@@ -339,7 +339,7 @@ export function Benefits() {
       className="section bg-mist py-20 text-ink @tab:py-28"
     >
       <div className="mx-auto grid max-w-[1240px] gap-12 px-5 @tab:px-10 @desk:grid-cols-12">
-        <div className="@desk:col-span-5">
+        <div className="col-span-2 @desk:col-span-5">
           <div className="@desk:sticky @desk:top-28">
             <div
               className="eyebrow flex items-center gap-2.5 text-magenta"
@@ -665,7 +665,7 @@ export function Footer() {
   ];
   return (
     <footer className="bg-lavender text-ink">
-      <div className="mx-auto grid max-w-[1240px] gap-10 px-5 py-14 @tab:px-10 @desk:grid-cols-12">
+      <div className="mx-auto grid grid-cols-2 max-w-[1240px] gap-10 px-5 py-14 @tab:px-10 @desk:grid-cols-12">
         <div className="@desk:col-span-5">
           <img
             src="/assets/rxpl-logo.png"
@@ -678,7 +678,7 @@ export function Footer() {
             brand activities and compete in regional teams.
           </p>
         </div>
-        <nav className="@desk:col-span-3" aria-label="Footer">
+        <nav className="col-span-1 @desk:col-span-3" aria-label="Footer">
           <div className="text-[11px] font-bold uppercase tracking-[.2em] text-muted">
             Explore
           </div>
@@ -692,7 +692,7 @@ export function Footer() {
             ))}
           </ul>
         </nav>
-        <div className="@desk:col-span-4">
+        <div className="col-span-1 justify-self-end @desk:col-span-4 @desk:justify-self-auto">
           {/* <div className="text-[11px] font-bold uppercase tracking-[.2em] text-muted">See it for your brands</div> */}
           {/* <Btn onClick={() => go('demo')} icon="arrow" className="mt-4">Request Demo</Btn> */}
           {/* <div className="mt-8 text-[11px] font-bold uppercase tracking-[.2em] text-muted">
