@@ -486,7 +486,7 @@ export function Demo() {
         style={{ left: "-4%", transform: "rotate(-24deg)", opacity: 0.5 }}
       />
       <div className="relative mx-auto grid max-w-[1240px] gap-12 px-5 @tab:px-10 @desk:grid-cols-12">
-        <div className="@desk:col-span-5">
+        <div className="col-span-2 @desk:col-span-5">
           <div className="eyebrow flex items-center gap-2.5 text-pink">
             <span className="h-px w-8 bg-current" />
             Request a demo
@@ -701,7 +701,7 @@ export function Footer() {
           <img
             src="/assets/Productbydigilateral.png"
             alt="digiLATERAL — Think Lateral, Think Digital. Digital solutions for pharma marketeers"
-            className="mt-3 h-16 w-auto lg:h-20"
+            className="mt-0 h-16 w-auto self-start lg:h-20 @desk:mt-3"
           />
         </div>
       </div>
