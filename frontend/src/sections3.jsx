@@ -200,7 +200,7 @@ export function Dashboard() {
             >
               <div
                 className="flex transition-transform duration-500 ease-in-out"
-                style={{ transform: `translateX(-${portalSlide * 100}%)` }}
+                style={{ transform: `translateX(-${portalSlide * (100 / PORTAL_IMAGES.length)}%)` }}
               >
                 {PORTAL_IMAGES.map((src, index) => (
                   <div key={src} className="w-full shrink-0">
