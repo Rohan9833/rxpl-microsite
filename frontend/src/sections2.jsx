@@ -469,7 +469,7 @@ export function AppShowcase() {
                 {at(sel - 1).title}
               </div>
             </button>
-            <div className="w-[26%] max-w-[260px] @desk:w-[24%] @desk:max-w-[230px]" key={sel}>
+            <div className="w-[26%] max-w-[260px] @desk:w-[24%] @desk:max-w-[230px] lg:" key={sel}>
               <Phone
                 src={at(sel).src}
                 alt={`RxPL app: ${at(sel).title}`}
@@ -525,7 +525,7 @@ export function AppShowcase() {
                 <Phone
                   src={s.src}
                   alt={`RxPL app: ${s.title}`}
-                  className="mx-auto !w-[66%] !max-w-[320px]"
+                  className="mx-auto !w-[100%] !max-w-[334px]"
                 />
                 <figcaption className="mt-5 text-center">
                   <div className="font-display text-lg font-extrabold">

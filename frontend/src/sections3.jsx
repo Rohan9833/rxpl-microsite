@@ -624,11 +624,11 @@ export function Footer() {
         <div className="@desk:col-span-4">
           {/* <div className="text-[11px] font-bold uppercase tracking-[.2em] text-muted">See it for your brands</div> */}
           {/* <Btn onClick={() => go('demo')} icon="arrow" className="mt-4">Request Demo</Btn> */}
-          <div className="mt-8 text-[11px] font-bold uppercase tracking-[.2em] text-muted">
+          {/* <div className="mt-8 text-[11px] font-bold uppercase tracking-[.2em] text-muted">
             A product by
-          </div>
+          </div> */}
           <img
-            src="/assets/digilateral.png"
+            src="/assets/Productbydigilateral.png"
             alt="digiLATERAL — Think Lateral, Think Digital. Digital solutions for pharma marketeers"
             className="mt-3 h-12 w-auto"
           />
