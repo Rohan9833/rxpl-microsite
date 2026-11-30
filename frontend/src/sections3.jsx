@@ -1107,7 +1107,7 @@ export function Demo() {
 //             ))}
 //           </ul>
 //         </nav>
-//         <div className="col-span-1 justify-self-end @desk:col-span-4 @desk:justify-self-auto">
+//         <div className="col-span-1 self-center justify-self-end @desk:col-span-4 @desk:self-start @desk:justify-self-auto">
 //           {/* <div className="text-[11px] font-bold uppercase tracking-[.2em] text-muted">See it for your brands</div> */}
 //           {/* <Btn onClick={() => go('demo')} icon="arrow" className="mt-4">Request Demo</Btn> */}
 //           {/* <div className="mt-8 text-[11px] font-bold uppercase tracking-[.2em] text-muted">
