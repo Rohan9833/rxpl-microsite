@@ -143,7 +143,7 @@ export function Benefits() {
               <div>
                 <h3 className="text-2xl font-extrabold tracking-tight @tab:text-[1.75rem]">{t}</h3>
                 <p className="mt-2 max-w-[48ch] text-[16px] leading-relaxed text-muted">{d}</p>
-                <button onClick={() => go(id)} className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-bold text-magenta hover:gap-2.5 transition-all">{link}<Icon name="arrow" className="h-4 w-4" /></button>
+                {/* <button onClick={() => go(id)} className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-bold text-magenta hover:gap-2.5 transition-all">{link}<Icon name="arrow" className="h-4 w-4" /></button> */}
               </div>
             </li>
           ))}
@@ -159,7 +159,7 @@ const FIELDS = [
   ['name', 'Full Name', 'text', 'name', true],
   ['company', 'Company', 'text', 'organization', true],
   ['designation', 'Designation', 'text', 'organization-title', true],
-  ['email', 'Business Email', 'email', 'email', true],
+  ['email', 'Work Email', 'email', 'email', true],
   ['mobile', 'Mobile Number', 'tel', 'tel', true],
 ];
 
@@ -278,7 +278,7 @@ export function Demo() {
 /* ---------- Footer ---------- */
 
 export function Footer() {
-  const links = [['how', 'How it works'], ['scoring', 'Scoring'], ['tournament', 'Tournament'], ['app', 'App'], ['approval', 'Approval'], ['dashboard', 'Head Office']];
+  const links = [['how', 'How it works'], ['app', 'App'],  ['dashboard', 'Head Office']];
   return (
     <footer className="bg-lavender text-ink">
       <div className="mx-auto grid max-w-[1240px] gap-10 px-5 py-14 @tab:px-10 @desk:grid-cols-12">
@@ -288,22 +288,27 @@ export function Footer() {
         </div>
         <nav className="@desk:col-span-3" aria-label="Footer">
           <div className="text-[11px] font-bold uppercase tracking-[.2em] text-muted">Explore</div>
-          <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-[14px] font-semibold @desk:grid-cols-1">
+          <ul className="mt-4 grid grid-cols-1 gap-x-4 gap-y-2.5 text-[14px] font-semibold @desk:grid-cols-1">
             {links.map(([id, l]) => <li key={id}><button onClick={() => go(id)} className="hover:text-magenta">{l}</button></li>)}
           </ul>
         </nav>
         <div className="@desk:col-span-4">
-          <div className="text-[11px] font-bold uppercase tracking-[.2em] text-muted">See it for your brands</div>
-          <Btn onClick={() => go('demo')} icon="arrow" className="mt-4">Request Demo</Btn>
+          {/* <div className="text-[11px] font-bold uppercase tracking-[.2em] text-muted">See it for your brands</div> */}
+          {/* <Btn onClick={() => go('demo')} icon="arrow" className="mt-4">Request Demo</Btn> */}
           <div className="mt-8 text-[11px] font-bold uppercase tracking-[.2em] text-muted">A product by</div>
           <img src="/assets/digilateral.png" alt="digiLATERAL — Think Lateral, Think Digital. Digital solutions for pharma marketeers" className="mt-3 h-12 w-auto" />
         </div>
       </div>
       <div className="border-t border-ink/10">
-        <div className="mx-auto flex max-w-[1240px] flex-col gap-2 px-5 py-5 text-[12.5px] text-muted @tab:flex-row @tab:items-center @tab:justify-between @tab:px-10">
-          <span>© 2026 digiLATERAL. All rights reserved.</span>
-          <a href="#privacy" onClick={(e) => e.preventDefault()} className="font-semibold hover:text-ink">Privacy Policy <span className="font-normal">(placeholder)</span></a>
-        </div>
+       <div className="mx-auto flex max-w-[1240px] flex-col gap-2 px-5 py-5 text-[12.5px] text-muted @tab:flex-row @tab:items-center @tab:justify-between @tab:px-10">
+  <span>© 2026 digiLATERAL. All rights reserved.</span>
+  <a
+  href="https://digilateral.com/privacy"
+  className="font-semibold hover:text-ink"
+>
+  Privacy Policy
+</a>
+</div>
       </div>
     </footer>
   );

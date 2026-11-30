@@ -732,7 +732,7 @@ export function Scoring() {
         />
 
         <div className="mt-5 grid gap-6 @desk:grid-cols-12">
-          <div className="scoreboard overflow-hidden rounded-3xl @desk:hidden">
+          {/* <div className="scoreboard overflow-hidden rounded-3xl @desk:col-span-8">
             <div
               className="flex w-full gap-1 border-b border-white/10 p-1"
               role="tablist"
@@ -835,7 +835,7 @@ export function Scoring() {
                 Simplified example. Your scoring model is designed with you.
               </span>
             </div>
-          </div>
+          </div> */}
 
           <aside className="grid content-start gap-6 @desk:col-span-4">
             <div className="glass rounded-3xl p-6">
@@ -852,7 +852,7 @@ export function Scoring() {
                 ))}
               </div>
             </div>
-            <div className="rounded-3xl border border-white/10 p-6 @desk:hidden">
+            {/* <div className="rounded-3xl border border-white/10 p-6 @desk:hidden">
               <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[.2em] text-gold">
                 <Icon name="sliders" className="h-4 w-4" />
                 In your demo
@@ -868,7 +868,7 @@ export function Scoring() {
                 Book a scoring walkthrough
                 <Icon name="arrow" className="h-4 w-4" />
               </button>
-            </div>
+            </div> */}
           </aside>
         </div>
       </div>
