@@ -226,30 +226,30 @@ export function Dashboard() {
                   style={{ transform: `translateX(${(index - portalSlide) * 100}%)` }}
                 />
               ))}
-
-              <button
-                type="button"
-                aria-label="Previous Head Office screen"
-                onClick={() =>
-                  setPortalSlide((current) =>
-                    (current - 1 + PORTAL_IMAGES.length) % PORTAL_IMAGES.length
-                  )
-                }
-                className="absolute left-3 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-night/75 text-white shadow-lg ring-1 ring-white/20 transition hover:bg-night"
-              >
-                <span aria-hidden="true" className="text-2xl leading-none">‹</span>
-              </button>
-              <button
-                type="button"
-                aria-label="Next Head Office screen"
-                onClick={() =>
-                  setPortalSlide((current) => (current + 1) % PORTAL_IMAGES.length)
-                }
-                className="absolute right-3 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-night/75 text-white shadow-lg ring-1 ring-white/20 transition hover:bg-night"
-              >
-                <span aria-hidden="true" className="text-2xl leading-none">›</span>
-              </button>
             </div>
+
+            <button
+                            type="button"
+                            aria-label="Previous Head Office screen"
+                            onClick={() =>
+                              setPortalSlide((current) =>
+                                (current - 1 + PORTAL_IMAGES.length) % PORTAL_IMAGES.length
+                              )
+                            }
+                            className="absolute left-[-2.5rem] top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-night/75 text-white shadow-lg ring-1 ring-white/20 transition hover:bg-night"
+                          >
+                            <span aria-hidden="true" className="text-2xl leading-none">‹</span>
+                          </button>
+                          <button
+                            type="button"
+                            aria-label="Next Head Office screen"
+                            onClick={() =>
+                              setPortalSlide((current) => (current + 1) % PORTAL_IMAGES.length)
+                            }
+                            className="absolute right-[-2.5rem] top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-night/75 text-white shadow-lg ring-1 ring-white/20 transition hover:bg-night"
+                          >
+                            <span aria-hidden="true" className="text-2xl leading-none">›</span>
+                          </button>
 
             <div className="flex justify-center gap-2 pt-3">
               {PORTAL_IMAGES.map((src, index) => (
