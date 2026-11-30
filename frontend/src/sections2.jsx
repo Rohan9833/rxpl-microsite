@@ -482,11 +482,11 @@ export function AppShowcase() {
               <Icon name="chevron" className="h-5 w-5 rotate-180" />
             </button>
             <div className="min-w-0 flex-1 text-center">
-              <div className="mx-auto w-full max-w-[520px] overflow-hidden">
+              <div className="mx-auto w-full max-w-[640px] overflow-hidden">
                 <div className="flex transition-transform duration-500 ease-in-out" style={{ transform: `translateX(-${sel * 100}%)` }}>
                   {SCREENS.map((s) => (
                     <div key={s.id} className="w-full shrink-0">
-                      <Phone src={s.src} alt={`RxPL app: ${s.title}`} className="mx-auto !w-full !max-w-[520px]" />
+                      <Phone src={s.src} alt={`RxPL app: ${s.title}`} className="mx-auto !w-full !max-w-[640px]" />
                     </div>
                   ))}
                 </div>
