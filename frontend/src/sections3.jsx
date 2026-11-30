@@ -1182,7 +1182,7 @@ export function Footer() {
               </ul>
             </nav>
 
-            <div className="col-span-1 justify-self-end self-start @desk:col-span-4 @desk:justify-self-auto">
+            <div className="col-span-1 justify-self-end self-center @desk:col-span-4 @desk:justify-self-auto @desk:self-start">
               <img
                 src="/assets/Productbydigilateral.png"
                 alt="digiLATERAL — Think Lateral, Think Digital. Digital solutions for pharma marketeers"
