@@ -224,7 +224,7 @@ export function Dashboard() {
                   alt={index === 0 || index === LOOP_IMAGES.length - 1 ? "" : `RxPL Head Office portal screen ${index}`}
                   aria-hidden={index === 0 || index === LOOP_IMAGES.length - 1 ? "true" : undefined}
                   className={`absolute inset-0 h-full w-full object-contain ${portalTransition ? "transition-transform duration-500 ease-in-out" : "transition-none"}`}
-                  style={{ transform: `translateX(${(index - portalSlide) * 100}%)` }}
+                  style={{ transform: `translateX(${(index - portalSlide) * 100}%)`, scale: "1.06" }}
                   onTransitionEnd={() => {
                     if (index !== portalSlide) return;
                     if (portalSlide === 0 || portalSlide === LOOP_IMAGES.length - 1) {
