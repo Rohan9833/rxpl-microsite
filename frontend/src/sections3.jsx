@@ -148,6 +148,7 @@ function PortalView({ v }) {
 export function Dashboard() {
   const [portalSlide, setPortalSlide] = useState(0);
   const touchStartX = useRef(0);
+  const touchStartY = useRef(0);
   return (
     <section
       id="dashboard"
@@ -181,37 +182,47 @@ export function Dashboard() {
               the existing portal
             </IllustrativeBadge>
           </div> */}
-          <div className="rounded-[22px] bg-gradient-to-b from-[#3a3350] to-[#17121f] p-2 shadow-[0_60px_120px_-50px_rgba(0,0,0,.9)] ring-1 ring-white/10 @tab:rounded-[26px] @tab:p-3">
+          <div className="relative">
             <div
-              className="relative overflow-hidden rounded-[14px] bg-white @tab:rounded-[16px]"
-              onTouchStart={(e) => {
-                touchStartX.current = e.touches[0].clientX;
+              className="relative overflow-hidden"
+              style={{ touchAction: "pan-y" }}
+              onPointerDown={(e) => {
+                touchStartX.current = e.clientX;
+                touchStartY.current = e.clientY;
               }}
-              onTouchEnd={(e) => {
-                const delta = e.changedTouches[0].clientX - touchStartX.current;
-                if (Math.abs(delta) > 45) {
+              onPointerUp={(e) => {
+                const dx = e.clientX - touchStartX.current;
+                const dy = e.clientY - touchStartY.current;
+                if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
                   setPortalSlide((current) =>
-                    delta < 0
+                    dx < 0
                       ? (current + 1) % PORTAL_IMAGES.length
                       : (current - 1 + PORTAL_IMAGES.length) % PORTAL_IMAGES.length
                   );
                 }
               }}
+              onPointerCancel={() => {
+                touchStartX.current = 0;
+                touchStartY.current = 0;
+              }}
             >
-              <div
-                className="flex transition-transform duration-500 ease-in-out"
-                style={{ transform: `translateX(-${portalSlide * (100 / PORTAL_IMAGES.length)}%)` }}
-              >
-                {PORTAL_IMAGES.map((src, index) => (
-                  <div key={src} className="w-full shrink-0">
-                    <img
-                      src={src}
-                      alt={`RxPL Head Office portal screen ${index + 1}`}
-                      className="block h-auto w-full object-contain"
-                    />
-                  </div>
-                ))}
-              </div>
+              {/* Invisible sizing image keeps the carousel height stable. */}
+              <img
+                src={PORTAL_IMAGES[0]}
+                alt=""
+                aria-hidden="true"
+                className="block h-auto w-full opacity-0"
+              />
+
+              {PORTAL_IMAGES.map((src, index) => (
+                <img
+                  key={src}
+                  src={src}
+                  alt={`RxPL Head Office portal screen ${index + 1}`}
+                  className="absolute inset-0 h-full w-full object-contain transition-transform duration-500 ease-in-out"
+                  style={{ transform: `translateX(${(index - portalSlide) * 100}%)` }}
+                />
+              ))}
 
               <button
                 type="button"
