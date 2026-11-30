@@ -17,6 +17,9 @@ const PORTAL_IMAGES = [
   "/assets/RxPLHeadOfficeView3.png",
 ];
 
+// Add edge clones so the carousel can animate through the loop in the same direction.
+const LOOP_IMAGES = [PORTAL_IMAGES[PORTAL_IMAGES.length - 1], ...PORTAL_IMAGES, PORTAL_IMAGES[0]];
+
 /* ---------- Head Office dashboard (illustrative) ---------- */
 
 const NAV_ICONS = [
@@ -146,7 +149,8 @@ function PortalView({ v }) {
 }
 
 export function Dashboard() {
-  const [portalSlide, setPortalSlide] = useState(0);
+  const [portalSlide, setPortalSlide] = useState(1);
+  const [portalTransition, setPortalTransition] = useState(true);
   const touchStartX = useRef(0);
   const touchStartY = useRef(0);
   return (
@@ -197,11 +201,7 @@ export function Dashboard() {
                 const dx = e.clientX - touchStartX.current;
                 const dy = e.clientY - touchStartY.current;
                 if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
-                  setPortalSlide((current) =>
-                    dx < 0
-                      ? (current + 1) % PORTAL_IMAGES.length
-                      : (current - 1 + PORTAL_IMAGES.length) % PORTAL_IMAGES.length
-                  );
+                  setPortalSlide((current) => current + (dx < 0 ? 1 : -1));
                 }
               }}
               onPointerCancel={() => {
@@ -209,6 +209,15 @@ export function Dashboard() {
                 touchStartY.current = 0;
               }}
             >
+              onTransitionEnd={(e) => {
+                if (e.target !== e.currentTarget) return;
+                if (portalSlide === 0 || portalSlide === LOOP_IMAGES.length - 1) {
+                  const resetTo = portalSlide === 0 ? PORTAL_IMAGES.length : 1;
+                  setPortalTransition(false);
+                  setPortalSlide(resetTo);
+                  requestAnimationFrame(() => setPortalTransition(true));
+                }
+              }}
               {/* Invisible sizing image keeps the carousel height stable. */}
               <img
                 src={PORTAL_IMAGES[0]}
@@ -217,12 +226,13 @@ export function Dashboard() {
                 className="block h-auto w-full opacity-0"
               />
 
-              {PORTAL_IMAGES.map((src, index) => (
+              {LOOP_IMAGES.map((src, index) => (
                 <img
-                  key={src}
+                  key={`${src}-${index}`}
                   src={src}
-                  alt={`RxPL Head Office portal screen ${index + 1}`}
-                  className="absolute inset-0 h-full w-full object-contain transition-transform duration-500 ease-in-out"
+                  alt={index === 0 || index === LOOP_IMAGES.length - 1 ? "" : `RxPL Head Office portal screen ${index}`}
+                  aria-hidden={index === 0 || index === LOOP_IMAGES.length - 1 ? "true" : undefined}
+                  className={`absolute inset-0 h-full w-full object-contain ${portalTransition ? "transition-transform duration-500 ease-in-out" : "transition-none"}`}
                   style={{ transform: `translateX(${(index - portalSlide) * 100}%)` }}
                 />
               ))}
@@ -232,9 +242,7 @@ export function Dashboard() {
         type="button"
         aria-label="Previous Head Office screen"
         onClick={() =>
-          setPortalSlide((current) =>
-            (current - 1 + PORTAL_IMAGES.length) % PORTAL_IMAGES.length
-          )
+          setPortalSlide((current) => current - 1)
         }
         className="absolute left-3 @desk:left-[-2.5rem] top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-night/75 text-white shadow-lg ring-1 ring-white/20 transition hover:bg-night"
       >
@@ -244,7 +252,7 @@ export function Dashboard() {
         type="button"
         aria-label="Next Head Office screen"
         onClick={() =>
-          setPortalSlide((current) => (current + 1) % PORTAL_IMAGES.length)
+          setPortalSlide((current) => current + 1)
         }
         className="absolute right-3 @desk:right-[-2.5rem] top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-night/75 text-white shadow-lg ring-1 ring-white/20 transition hover:bg-night"
       >
@@ -257,8 +265,11 @@ export function Dashboard() {
                   key={src}
                   type="button"
                   aria-label={`Show Head Office screen ${index + 1}`}
-                  aria-current={portalSlide === index}
-                  onClick={() => setPortalSlide(index)}
+                  aria-current={portalSlide === index + 1}
+                  onClick={() => {
+                    setPortalTransition(true);
+                    setPortalSlide(index + 1);
+                  }}
                   className={`h-2 rounded-full transition-all duration-300 ${portalSlide === index ? "w-6 bg-white" : "w-2 bg-white/40 hover:bg-white/70"}`}
                 />
               ))}
